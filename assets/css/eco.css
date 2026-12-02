@@ -225,6 +225,8 @@ body::before {
 
 /* numbered pillars and form fields: the numbers in deep green discs */
 .pillars li::before, .field-no, .audience-card::after { background: var(--pine); color: #fff; box-shadow: none; }
+.pillars--numbered .pillar-points li::before { background: var(--leaf); }
+.pillars .pillar-example { background: rgba(31, 163, 108, .08); box-shadow: inset 0 0 0 1px rgba(13, 74, 68, .18); }
 
 /* ---------- forms ---------- */
 input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
