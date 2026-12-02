@@ -838,6 +838,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--ice); outli
   background: var(--signal); box-shadow: none;
 }
 .pillars .pillar-points li { font-size: 17px; color: var(--text); }
+.pillars .pillar-example .link { display: inline; padding: 0; }   /* a link inside the sentence keeps the line spacing */
 .pillars .pillar-example { margin-top: 14px; padding: 14px 18px; border-radius: 16px; font-size: 16.5px; line-height: 1.5; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .pane-title { margin: 0; padding: 18px 0 4px; font: 400 clamp(18px, 1.4vw, 21px)/1.3 var(--font-display); color: var(--text-hi); }
 /* "Why": a short table of contents beside the reading panes */
