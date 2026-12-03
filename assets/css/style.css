@@ -838,7 +838,31 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--ice); outli
   background: var(--signal); box-shadow: none;
 }
 .pillars .pillar-points li { font-size: 17px; color: var(--text); }
-.pillars .pillar-example .link { display: inline; padding: 0; }   /* a link inside the sentence keeps the line spacing */
+.pillars .pillar-example .link { display: inline; padding: 0; }
+/* "Важно" under the example (client, 2026-12-03: "even more visible, right under the green text"): a deep green note,
+   the strongest emphasis on the light page; the same in both themes */
+.pillars .pillar-important {
+  margin-top: 14px; padding: 18px 22px 16px; border-radius: 16px; color: #e8f3ee;
+  background: linear-gradient(160deg, #0d4a44, #062925 70%); box-shadow: inset 0 0 0 1px rgba(166, 244, 210, .22);
+}
+.pillars .pillar-important-title { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 500 19px/1.2 var(--font-display); color: #fff; }
+.pillar-important-title svg { flex: none; width: 24px; height: 24px; color: #a6f4d2; }
+.pillar-important ul { list-style: none; margin: 0; padding: 0; }
+.pillars .pillar-important li { position: relative; padding: 10px 0 10px 22px; border: 0; border-top: 1px solid rgba(166, 244, 210, .18); font-size: 16.5px; line-height: 1.55; color: #e8f3ee; }
+.pillars .pillar-important li:first-child { border-top: 0; }
+.pillars .pillar-important li::before {
+  content: ""; position: absolute; left: 2px; top: 20px; width: 7px; height: 7px; min-width: 0; padding: 0;
+  border-radius: 50%; background: #a6f4d2; box-shadow: none;
+}
+.pillars .pillar-important b { color: #a6f4d2; font-weight: 600; }
+/* phones: the two boxes take the card's full width instead of the number's 64px indent */
+@media (max-width: 599px) {
+  .pillars .pillar-example, .pillars .pillar-important { margin-left: -64px; }
+  .pillars .pillar-example { padding: 14px 16px; }
+  .pillars .pillar-important { padding: 16px 16px 10px; }
+  .pillars .pillar-important li { padding-left: 18px; }
+  .pillars .pillar-important li::before { left: 0; }
+}   /* a link inside the sentence keeps the line spacing */
 .pillars .pillar-example { margin-top: 14px; padding: 14px 18px; border-radius: 16px; font-size: 16.5px; line-height: 1.5; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .pane-title { margin: 0; padding: 18px 0 4px; font: 400 clamp(18px, 1.4vw, 21px)/1.3 var(--font-display); color: var(--text-hi); }
 /* "Why": a short table of contents beside the reading panes */
