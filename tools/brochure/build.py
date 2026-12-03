@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """The ECOES Franchise brochure (A4), a short ad for e-mail and print (client, 2026-11-16: "a 2-page PDF with
-the best slogans and the strongest points of both variants; the full-site PDF freezes the system"); page 3 since
-2026-11-23: "For investors", our short version of the client's comparison (INV below; client: "start with За инвеститори,
-readable, shortened to the strongest arguments, not word for word").
-Every sentence is taken from the site's own pages (EN + BG), so the brochure says exactly what the site says, except the
-opening lines at the top of page 1 (AUDIENCE: the client's text for the PDF, 2026-11-16; English ours).
+the best slogans and the strongest points of both variants; the full-site PDF freezes the system"); four pages since
+2026-12-03: page 3 "Financing" (FIN below: the ~10% start, the self-funding example and the "Important" note on the
+charging price, condensed from the Financing page at the client's request), page 4 "For investors" (since 2026-11-23,
+our short version of the client's comparison: INV below; client: "start with За инвеститори, readable, shortened to
+the strongest arguments, not word for word").
+Pages 1-2 take every sentence from the site's own pages (EN + BG), so the brochure says exactly what the site says, except
+the opening lines at the top of page 1 (AUDIENCE: the client's text for the PDF, 2026-11-16; English ours); pages 3-4 are
+our short versions of the Financing and Investors pages, with their figures unchanged.
 
   python3 tools/brochure/build.py              -> tools/brochure/bg.html, en.html (+ img/, generated)
   node tools/brochure/render.js <lang> <out.pdf> [png-dir]     (site served on :8765, e.g. scratch serve.sh)
@@ -41,6 +44,11 @@ def nb(s):   # page 3: '≈ 1.200.000 EUR', '12 × 100.000', '5 минути' ne
     s = s.replace('≈ ', '≈\u00a0').replace(' × ', '\u00a0×\u00a0')
     return NB_WORD.sub('\\1\u00a0', NB_UNIT.sub('\\1\u00a0', s))
 def cap(s): return re.sub(r'(\S+-\S+)', r'<span class="nw">\1</span>', esc(s))   # 'high-voltage' stays whole
+SHORT = re.compile(r'(?<![\w-])(\w{1,2}) (?=\w)')   # page 3: 'в', 'и', 'по', 'a', 'of' … stay with the next word
+def fx(s):   # page 3 (our own HTML): nb() + 'ноу-хау', '1-вата', '50% + 50%', 'ECOES JV' never break, a dash stays on its line
+    s = SHORT.sub('\\1\u00a0', nb(s).replace('ECOES JV', 'ECOES\u00a0JV').replace(' – ', '\u00a0– '))
+    s = re.sub(r'(\d+%) \+ (\d+%)', '<span class="nw">\\1 + \\2</span>', s)
+    return re.sub(r'(\w+-\w+)', r'<span class="nw">\1</span>', s)
 
 def images():
     os.makedirs(os.path.join(HERE, 'img'), exist_ok=True)
@@ -138,6 +146,75 @@ INV = {
         statement='At a higher utilization rate, gross profit increases proportionally!'),
 }
 
+# Page 3 "Financing" (client, 2026-12-03: "the new things – that the client can start with only 10 thousand euros for the
+# leases, and the one about the pricier power – put them in the brochure; shorter texts, but hooking and professional;
+# don't spoil the layout; add a page if needed"): our short version of the Financing page (#page-title is the kicker),
+# its figures unchanged, the full text stays on the page. The bar shows the base price of 100.000 EUR as the page
+# splits it: the hardware half (20% of it down = 10% of the price, 40% leased) and the licence half (instalments).
+FIN = {
+    'bg': dict(
+        title='Старт само с ~10% самоучастие',
+        big='≈ 10.000', big_cap='самоучастие при базова цена 100.000 EUR',
+        lead='Хибридна схема: лизинг за хардуера и директно разсрочено плащане за франчайз лиценза – подобно на покупка на автомобил на лизинг.',
+        halves=('Хардуер – 50%', 'Франчайз лиценз, софтуер и ноу-хау – 50%'),
+        segs=('лизинг', '12 или 24 вноски'),
+        hw='<b>≈ 10.000 EUR самоучастие</b> (20% от хардуера), а останалите ≈ 40.000 EUR – на лизинг за 12 до 60 месеца. '
+           'Одобрението и лихвените условия се определят от лизингодателя.',
+        lic='<b>12 или 24 равни месечни вноски</b> директно към ECOES JV, без банково или лизингово одобрение.',
+        ex='Изплащане от оборота още при 10% натовареност',
+        eq=[('≈ 5.184', 'брутна печалба на месец'),
+            ('≈ 3.000', 'месечни вноски: лизинг за 48 месеца, лиценз на 24 вноски'),
+            ('≈ 2.000', 'положителен паричен поток всеки месец')],
+        basis='≈ 2,4 часа зареждане на ден при 120 kW и брутен марж около 0,60 EUR/kWh. Примерът е ориентировъчен: реалният '
+              'резултат зависи от локацията, натовареността, цената на горивото и цената на зареждането.',
+        imp='Важно: цената на зареждането',
+        imp_points=[('Там, където няма мрежа', 'Цената не се сравнява със зареждането у дома или на обществени станции: '
+                     'MultiCharger зарежда там, където такива няма.'),
+                    ('Извънредно зареждане', 'Клиентите виждат и чуват дизеловия генератор и приемат по-високата цена – срещу '
+                     'сигурността, че няма да останат без ток по пътя.'),
+                    ('Вие определяте цените', 'Като франчайзополучател сами определяте продажните цени на тока – по-ниски или '
+                     'по-високи, по ваша преценка.')],
+        opts=[('Плащане 50% + 50%', '50% авансово, а останалите 50% – директно разсрочени за 12 до 24 месеца, без лизингово '
+               'одобрение. Станцията носи приходи, докато се изплаща.'),
+              ('Застраховане', 'Пълно съдействие чрез международни брокери: имуществени (кражба, вандализъм, бедствия, аварии) '
+               'и финансови застраховки (лизинг, кредит).'),
+              ('Обратно изкупуване', 'Договорна опция за 50% от покупната цена между 1-вата и 3-тата година, след като '
+               'съоръжението и франчайз договорът са изцяло изплатени.')],
+        calc='Вижте печалбата при натовареност 25%, 50% и 75% в калкулатора на печалбата.',
+        qr='Калкулатор на печалбата'),
+    'en': dict(
+        title='Launch with only ~10% down payment',
+        big='≈ 10,000', big_cap='down payment at a base price of 100,000 EUR',
+        lead='A hybrid model: leasing for the hardware and deferred payment for the franchise licence – like leasing a '
+             'standard company car.',
+        halves=('Hardware – 50%', 'Franchise licence, software and know-how – 50%'),
+        segs=('leasing', '12 or 24 instalments'),
+        hw='<b>≈ 10,000 EUR down payment</b> (20% of the hardware), the remaining ≈ 40,000 EUR leased over 12 to 60 months. '
+           'Approval and interest terms are set by the lessor.',
+        lic='<b>12 or 24 equal monthly instalments</b> directly with ECOES JV, with no bank or leasing approval required.',
+        ex='Self-funding from just 10% load',
+        eq=[('≈ 5,184', 'gross profit a month'),
+            ('≈ 3,000', 'monthly payments: a 48-month lease, the licence in 24 instalments'),
+            ('≈ 2,000', 'positive cash flow every month')],
+        basis='≈ 2.4 charging hours a day at 120 kW and a gross margin of about 0.60 EUR/kWh. This example is indicative: '
+              'actual results depend on location, load, fuel prices and charging tariffs.',
+        imp='Important: the price of charging',
+        imp_points=[('Where there is no grid', 'The price is not comparable with charging at home or at public stations: the '
+                     'MultiCharger charges where there are none.'),
+                    ('Emergency charging', 'Customers see and hear the diesel generator and accept the higher price – for the '
+                     'certainty of not running out of power on the road.'),
+                    ('You set the prices', 'As the franchisee, you set the selling prices of the charging power – lower or higher, '
+                     'at your own discretion.')],
+        opts=[('50% + 50% payment', '50% upfront and the other 50% deferred directly over 12 to 24 months, with no leasing '
+               'approval. The station earns while it is being paid off.'),
+              ('Insurance', 'Full assistance through international brokers: property (theft, vandalism, disasters, failures) '
+               'and financial insurance (lease, credit).'),
+              ('Guaranteed buy-back', 'A contractual option at 50% of the purchase price between the 1st and 3rd year, once the '
+               'equipment and the franchise agreement are paid in full.')],
+        calc='See the profit at 25%, 50% and 75% load in the profit calculator.',
+        qr='Profit calculator'),
+}
+
 def texts(lang):
     p = 'bg/' if lang == 'bg' else ''
     home = load(p + 'index.html').find('main')
@@ -165,6 +242,7 @@ def texts(lang):
     fin = load(p + 'financing/index.html')
     t['fin_title'] = txt(fin.select_one('#page-title'))
     t['fin'] = [txt(h) for h in fin.select('.pillars h3')]
+    t['fin_notice'] = txt(fin.select_one('.notice'))
     t['lead'] = txt(fin.select_one('.closing .lead')); t['statement'] = txt(fin.select_one('.closing .statement'))
     fr = txt(load(p + 'franchise/index.html').find('main'))
     m = re.search(r'(Всички плащания|All payments)[^.]*\.', fr); t['pay'] = m.group(0) if m else ''
@@ -203,6 +281,15 @@ def page(lang, t, img):
                 + '</ol><ol class="axis">' + ''.join(f'<li>{l}%</li>' for l in loads) + '</ol></div>')
     qr = segno.make(SITE + ('bg/' if L else '') + '#pre-order', error='m')
     qr_svg = qr.svg_inline(dark='#062925', light='#ffffff', border=4, omitsize=True)
+    f = FIN[lang]
+    qc = segno.make(SITE + ('bg/' if L else '') + 'calculator/', error='m')
+    qc_svg = qc.svg_inline(dark='#062925', light='#ffffff', border=4, omitsize=True)
+    ops = ('−', '=')
+    eq = ''.join((f'<span class="op">{ops[i - 1]}</span>' if i else '')
+                 + f'<div class="{"c res" if i == 2 else "c"}"><p class="v">{fx(v)}<small> EUR</small></p><p class="l">{fx(esc(l))}</p></div>'
+                 for i, (v, l) in enumerate(f['eq']))
+    icon = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+            'aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 7.5v5.5"/><path d="M12 16.6h0" stroke-width="2.6"/></svg>')
     phones_bg = [('Моб./WhatsApp', '+359 889988042'), ('Телефон и WhatsApp', '+44 7460659111')]
     phones_en = [('Mobile/WhatsApp', '+359 889988042'), ('Phone & WhatsApp', '+44 7460659111')]
     phones = phones_bg if L else phones_en
@@ -290,8 +377,8 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 .qr {{ text-align: center; }}
 .qr svg {{ width: 20mm; height: 20mm; display: block; margin: 0 auto 1.5mm; }}
 .qr p {{ font-family: "Unbounded"; font-weight: 500; font-size: 8.6pt; color: var(--pine); line-height: 1.3; }}
-.page--3 {{ gap: 2.2mm; justify-content: space-between; }}
-.page--3 .top {{ margin-bottom: 0; }}
+.page--inv {{ gap: 2.2mm; justify-content: space-between; }}
+.page--inv .top {{ margin-bottom: 0; }}
 .nw {{ white-space: nowrap; }}
 .inv-kicker {{ font-family: "Unbounded"; font-weight: 500; font-size: 26pt; line-height: 1.1; color: var(--ink); letter-spacing: -.012em; }}
 .inv-title {{ margin-top: 2.2mm; font-family: "Unbounded"; font-weight: 500; font-size: 12.5pt; line-height: 1.3; color: var(--pine); }}
@@ -333,6 +420,54 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 .inv-close .pay {{ font-size: 12pt; font-weight: 700; line-height: 1.4; color: var(--ink); }}
 .inv-close .inv-statement {{ margin-top: 1.6mm; font-family: "Unbounded"; font-weight: 500; font-size: 13pt; line-height: 1.3; color: var(--pine); }}
 .qr p small {{ display: block; font-family: "Wix Madefor Text"; font-weight: 500; font-size: 8.6pt; color: var(--text); }}
+/* page 3: financing */
+.page--fin {{ gap: 3mm; justify-content: space-between; }}
+.page--fin .top {{ margin-bottom: 0; }}
+.fin-head .kicker {{ margin-bottom: 1.8mm; }}
+.fin-title {{ font-family: "Unbounded"; font-weight: 500; font-size: 22pt; line-height: 1.12; color: var(--ink); letter-spacing: -.012em; }}
+.fin-screen {{ background: var(--deep); color: #dceae4; border-radius: 5mm; padding: 6.5mm 7mm 6mm; }}
+.fin-top {{ display: grid; grid-template-columns: max-content 1fr; gap: 9mm; align-items: end; }}
+.fin-big {{ font-family: "Unbounded"; font-weight: 300; font-size: 31pt; line-height: 1; color: #ffffff; letter-spacing: -.015em; white-space: nowrap; }}
+.fin-big small {{ font-size: 13pt; font-weight: 400; color: #dceae4; letter-spacing: 0; }}
+.fin-big-cap {{ margin-top: 2mm; font-size: 9.8pt; line-height: 1.35; font-weight: 600; color: var(--mint); }}
+.fin-lead {{ font-size: 10.4pt; line-height: 1.45; color: #dceae4; text-wrap: pretty; }}
+.fin-labels, .fin-bar, .fin-halves {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4mm; }}
+.fin-labels {{ margin-top: 5mm; }}
+.fin-labels span {{ font-size: 9.4pt; font-weight: 600; line-height: 1.25; color: #ffffff; }}
+.fin-labels > span::after {{ content: ""; display: block; height: 1.8mm; margin-top: 1.4mm; border: .35mm solid #4f8f7e; border-bottom: 0; border-radius: .8mm .8mm 0 0; }}
+.fin-bar {{ height: 9.5mm; margin-top: .8mm; }}
+.fin-bar .half {{ display: flex; gap: .6mm; }}
+.fin-bar span {{ display: flex; align-items: center; gap: 1.6mm; padding: 0 3mm; font-size: 9.4pt; font-weight: 500; white-space: nowrap; overflow: hidden; }}
+.fin-bar b {{ font-family: "Unbounded"; font-weight: 500; font-size: 10pt; }}
+.fin-bar .s1 {{ flex: 20 1 0; background: var(--mint); color: var(--deep); border-radius: 2mm 0 0 2mm; }}
+.fin-bar .s2 {{ flex: 80 1 0; background: #2b6b5d; color: #ffffff; }}
+.fin-bar .s3 {{ flex: 1 1 0; background: #1d5248; color: #ffffff; border-radius: 0 2mm 2mm 0; }}
+.fin-halves {{ margin-top: 2.6mm; }}
+.fin-halves p {{ font-size: 9.6pt; line-height: 1.4; color: #dceae4; padding-right: 5mm; text-wrap: pretty; }}
+.fin-halves b {{ font-weight: 700; color: #ffffff; }}
+.fin-ex {{ margin-top: 4mm; padding-top: 3.6mm; border-top: .3mm solid #2c5a51; }}
+.fin-ex h3 {{ font-family: "Unbounded"; font-weight: 500; font-size: 11.5pt; line-height: 1.25; color: #ffffff; margin-bottom: 2.6mm; }}
+.fin-eq {{ display: grid; grid-template-columns: 1fr auto 1.25fr auto 1fr; gap: 0 4mm; align-items: start; }}
+.fin-eq .v {{ font-family: "Unbounded"; font-weight: 300; font-size: 19pt; line-height: 1.05; color: #ffffff; white-space: nowrap; letter-spacing: -.01em; }}
+.fin-eq .v small {{ font-size: 10pt; font-weight: 400; color: #dceae4; letter-spacing: 0; }}
+.fin-eq .l {{ margin-top: 1.4mm; font-size: 9.2pt; line-height: 1.35; color: #dceae4; text-wrap: pretty; }}
+.fin-eq .op {{ font-family: "Unbounded"; font-weight: 300; font-size: 19pt; line-height: 1.05; color: var(--mint); }}
+.fin-eq .res .v {{ font-weight: 500; color: var(--mint); }}
+.fin-eq .res .l {{ font-weight: 600; color: #ffffff; }}
+.fin-basis {{ margin-top: 3mm; font-size: 8.8pt; line-height: 1.38; color: #dceae4; }}
+.fin-imp {{ background: #e3f3ea; border: .3mm solid #bfe0cf; border-radius: 4mm; padding: 4.4mm 5mm 4.8mm; }}
+.fin-imp h3 {{ display: flex; align-items: center; gap: 2.2mm; font-family: "Unbounded"; font-weight: 500; font-size: 11.5pt; line-height: 1.2; color: var(--ink); margin-bottom: 3.2mm; }}
+.fin-imp h3 svg {{ flex: none; width: 6mm; height: 6mm; color: var(--pine); }}
+.fin-imp ul {{ list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }}
+.fin-imp li {{ font-size: 9.6pt; line-height: 1.38; color: var(--text); padding: 0 3.2mm; border-left: .3mm solid #bfe0cf; text-wrap: pretty; }}
+.fin-imp li:first-child {{ padding-left: 0; border-left: 0; }}
+.fin-imp li:last-child {{ padding-right: 0; }}
+.fin-imp li b {{ display: block; margin-bottom: 1.2mm; font-family: "Unbounded"; font-weight: 500; font-size: 9.4pt; line-height: 1.25; color: var(--pine); }}
+.page--fin .ann p {{ text-wrap: pretty; }}
+.fin-opts {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }}
+.fin-opts h3 {{ font-family: "Unbounded"; font-weight: 500; font-size: 9.6pt; line-height: 1.22; color: var(--ink); margin-bottom: 1.1mm; padding-left: 4.2mm; position: relative; }}
+.fin-opts h3::before {{ content: ""; position: absolute; left: 0; top: 1.3mm; width: 2mm; height: 2mm; border-radius: 50%; background: var(--leaf); }}
+.fin-opts p {{ font-size: 9.2pt; line-height: 1.36; text-wrap: pretty; padding-left: 4.2mm; color: var(--text); }}
 </style></head><body>
 <section class="page">
   <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu</span></div>
@@ -368,7 +503,25 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
     <div class="qr">{qr_svg}<p>{esc(t['preorder'])}<small>franchise.ecoes.eu</small></p></div>
   </div>
 </section>
-<section class="page page--3">
+<section class="page page--fin">
+  <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu/{'bg/' if L else ''}financing/</span></div>
+  <div class="fin-head"><p class="kicker">{esc(t['fin_title'])}</p><h2 class="fin-title">{fx(esc(f['title']))}</h2></div>
+  <div class="fin-screen">
+    <div class="fin-top"><div><p class="fin-big">{fx(f['big'])}<small> EUR</small></p><p class="fin-big-cap">{fx(esc(f['big_cap']))}</p></div>
+      <p class="fin-lead">{fx(esc(f['lead']))}</p></div>
+    <div class="fin-labels"><span>{fx(esc(f['halves'][0]))}</span><span>{fx(esc(f['halves'][1]))}</span></div>
+    <div class="fin-bar"><div class="half"><span class="s1"><b>10%</b></span><span class="s2"><b>40%</b> {esc(f['segs'][0])}</span></div><div class="half"><span class="s3"><b>50%</b> {fx(esc(f['segs'][1]))}</span></div></div>
+    <div class="fin-halves"><p>{fx(f['hw'])}</p><p>{fx(f['lic'])}</p></div>
+    <div class="fin-ex"><h3>{fx(esc(f['ex']))}</h3><div class="fin-eq">{eq}</div><p class="fin-basis">{fx(esc(f['basis']))}</p></div>
+  </div>
+  <div class="fin-imp"><h3>{icon}{esc(f['imp'])}</h3><ul>{''.join(f'<li><b>{fx(esc(a))}</b>{fx(esc(b))}</li>' for a, b in f['imp_points'])}</ul></div>
+  <div class="fin-opts">{''.join(f'<div><h3>{fx(esc(a))}</h3><p>{fx(esc(b))}</p></div>' for a, b in f['opts'])}</div>
+  <div class="cta">
+    <div class="ann"><p>{esc(t['fin_notice'])}</p><p>{fx(esc(f['calc']))}</p></div>
+    <div class="qr">{qc_svg}<p>{esc(f['qr'])}<small>franchise.ecoes.eu</small></p></div>
+  </div>
+</section>
+<section class="page page--inv">
   <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu/{'bg/' if L else ''}investors/</span></div>
   <div class="inv-head"><h2 class="inv-kicker">{esc(v['kicker'])}</h2><p class="inv-title">{nb(esc(v['title'])).replace('ECOES MultiCharger Box', '<span class="nw">ECOES MultiCharger Box</span>')}<small>{esc(v['sub'])}</small></p></div>
   <p class="inv-hook">{nb(v['hook'])}</p>

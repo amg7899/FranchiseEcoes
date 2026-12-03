@@ -1,4 +1,4 @@
-// The brochure to PDF (A4, three pages) and one PNG per page for previews, with the site served on :8765:
+// The brochure to PDF (A4, four pages) and one PNG per page for previews, with the site served on :8765:
 //   node tools/brochure/render.js <lang> <out.pdf> [png-dir]
 // Reports any page whose content runs past its bottom edge.
 const { chromium } = require('playwright');
