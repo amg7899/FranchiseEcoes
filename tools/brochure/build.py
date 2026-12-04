@@ -168,12 +168,12 @@ FIN = {
         basis='≈ 2,4 часа зареждане на ден при 120 kW и брутен марж около 0,60 EUR/kWh. Примерът е ориентировъчен: реалният '
               'резултат зависи от локацията, натовареността, цената на горивото и цената на зареждането.',
         imp='Важно: цената на зареждането',
-        imp_points=[('Там, където няма мрежа', 'Цената не се сравнява със зареждането у дома или на обществени станции: '
-                     'MultiCharger зарежда там, където такива няма.'),
-                    ('Извънредно зареждане', 'Клиентите виждат и чуват дизеловия генератор и приемат по-високата цена – срещу '
-                     'сигурността, че няма да останат без ток по пътя.'),
-                    ('Вие определяте цените', 'Като франчайзополучател сами определяте продажните цени на тока – по-ниски или '
-                     'по-високи, по ваша преценка.')],
+        imp_points=[('Без ценова конкуренция', 'Цената не се сравнява с домашните тарифи: мощно DC зареждане по магистрали, '
+                     'в курорти и индустриални зони, където мрежата не стига.'),
+                    ('Добавена стойност', 'Клиентите приемат по-високата тарифа като цената на горивото по магистралите – '
+                     'срещу бързо и сигурно зареждане по пътя.'),
+                    ('Пълна свобода в цените', 'Цените, на kWh или на сесия, определяте вие: по-високи на транзитни точки, '
+                     'преференциални за клиентите на вашия хотел или обект.')],
         opts=[('Плащане 50% + 50%', '50% авансово, а останалите 50% – директно разсрочени за 12 до 24 месеца, без лизингово '
                'одобрение. Станцията носи приходи, докато се изплаща.'),
               ('Застраховане', 'Пълно съдействие чрез международни брокери: имуществени (кражба, вандализъм, бедствия, аварии) '
@@ -199,12 +199,12 @@ FIN = {
         basis='≈ 2.4 charging hours a day at 120 kW and a gross margin of about 0.60 EUR/kWh. This example is indicative: '
               'actual results depend on location, load, fuel prices and charging tariffs.',
         imp='Important: the price of charging',
-        imp_points=[('Where there is no grid', 'The price is not comparable with charging at home or at public stations: the '
-                     'MultiCharger charges where there are none.'),
-                    ('Emergency charging', 'Customers see and hear the diesel generator and accept the higher price – for the '
-                     'certainty of not running out of power on the road.'),
-                    ('You set the prices', 'As the franchisee, you set the selling prices of the charging power – lower or higher, '
-                     'at your own discretion.')],
+        imp_points=[('No price competition', 'The price is not compared with home or city tariffs: high-power DC charging on '
+                     'highways, at resorts and in industrial zones where the grid falls short.'),
+                    ('Added value for drivers', 'Customers accept the higher tariff like the price of fuel on the highway – for '
+                     'fast, reliable charging on the road.'),
+                    ('Full pricing freedom', 'You set the prices, per kWh or per session: higher at busy transit points, '
+                     'preferential for the customers of your hotel or business.')],
         opts=[('50% + 50% payment', '50% upfront and the other 50% deferred directly over 12 to 24 months, with no leasing '
                'approval. The station earns while it is being paid off.'),
               ('Insurance', 'Full assistance through international brokers: property (theft, vandalism, disasters, failures) '
