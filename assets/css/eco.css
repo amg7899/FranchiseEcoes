@@ -374,7 +374,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--pine); backgroun
 /* ---------- About us ---------- */
 .logo-plate { background: #fff; box-shadow: inset 0 0 0 1px rgba(11, 29, 25, .1); }
 .flag { box-shadow: 0 0 0 1px rgba(11, 29, 25, .16); }
-.about-org::before { background: radial-gradient(closest-side, rgba(166, 244, 210, .32), rgba(166, 244, 210, 0)); }
+.about-org::before, .contact-org::before { background: radial-gradient(closest-side, rgba(166, 244, 210, .32), rgba(166, 244, 210, 0)); }
 .org-jv, .org-members { --wire: rgba(31, 163, 108, .85); }
 .bio-photo::after { box-shadow: inset 0 0 0 1px rgba(11, 29, 25, .12); }
 .partner-url, .bulfire-url { text-decoration-color: rgba(11, 29, 25, .32); }

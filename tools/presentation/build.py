@@ -491,7 +491,7 @@ def build(lang):
     offices = ''
     for o in cm.select('.office'):
         lines = [inner(li) for ul in o.select('.office-lines') for li in ul.select('li')]
-        offices += (f'<address class="glass office"><h3>{inner(o.select_one("h2"))}</h3><span class="kind">{inner(o.select_one(".office-kind"))}</span>'
+        offices += (f'<address class="glass office"><h3>{inner(o.select_one("h2, h3"))}</h3><span class="kind">{inner(o.select_one(".office-kind"))}</span>'
                     f'<div class="grid"><div class="lines">{"<br>".join(lines)}</div><div>{inner(o.select_one(".office-address"))}</div></div></address>')
     slides.append(('', f'''
       <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px">
