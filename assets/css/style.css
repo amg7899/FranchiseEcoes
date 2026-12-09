@@ -1459,8 +1459,8 @@ html:not(.js) .calc-app { display: none; }
 }
 .org-members--contact { --gap: clamp(16px, 1.8vw, 24px); max-width: none; }
 .org-members--contact .org-card { display: block; gap: 0; align-items: start; padding: clamp(22px, 2.6vw, 34px); font-style: normal; }
-.org-office-head { display: flex; align-items: center; gap: 12px 16px; margin: 0 0 18px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
-.org-office-head > div { min-width: 0; overflow-wrap: anywhere; }   /* a long translated word breaks instead of widening the card */
+.org-office-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 18px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+.org-office-head > div { flex: 1 1 170px; min-width: 0; overflow-wrap: anywhere; }   /* on the narrowest phones the name goes under the flag; a long translated word breaks instead of widening the card */
 .org-members--contact .org-card { min-width: 0; }
 .org-members--contact .org-card h3 { margin: 0 0 2px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.25; }
 .org-members--contact .office-kind { margin: 0; }
