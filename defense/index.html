@@ -15,10 +15,11 @@
   <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/wix-madefor-text-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/fonts.css?v=90f27b14">
-  <link rel="stylesheet" href="../assets/css/style.css?v=1064e943">
-  <link rel="stylesheet" href="../assets/css/eco.css?v=40162944">
+  <link rel="stylesheet" href="../assets/css/style.css?v=cb74ae75">
+  <link rel="stylesheet" href="../assets/css/eco.css?v=5a4b692b">
+  <noscript><style>.vault-slide { position: relative; visibility: visible; } .vault-slides { aspect-ratio: auto; }</style></noscript>
   <script src="../assets/js/main.js?v=61052942" defer></script>
-  <script src="../assets/js/vault.js?v=95aa0bdd" defer></script>
+  <script src="../assets/js/vault.js?v=c7ce64c9" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -89,10 +90,42 @@
 <main id="main">
 
   <section class="page-hero vault-hero" id="vault-gate" aria-labelledby="vault-title">
-    <div class="wrap">
-      <div class="glass vault-gate">
+    <div class="vault-screen">
+      <div class="vault-amb" aria-hidden="true">
+        <img class="is-on" src="../assets/img/defense/amb-unimog.webp" alt="" width="640" height="360">
+        <img src="../assets/img/defense/amb-helicopter.webp" alt="" width="640" height="360" decoding="async">
+      </div>
+      <div class="vault-headline">
         <h1 class="vault-title" id="vault-title" translate="no">ECOES Tactical Energy Systems</h1>
         <p class="vault-division" translate="no">Defense &amp; Security Division</p>
+      </div>
+      <div class="vault-stage" role="region" aria-roledescription="carousel" aria-label="Photos">
+        <div class="vault-window">
+          <div class="vault-slides" aria-live="off">
+            <figure class="vault-slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 2">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/defense/unimog-800.webp 800w, ../assets/img/defense/unimog-1200.webp 1200w, ../assets/img/defense/unimog-1672.webp 1672w" sizes="(min-width: 1100px) 58vw, 96vw">
+                <img src="../assets/img/defense/unimog-1200.jpg" srcset="../assets/img/defense/unimog-800.jpg 800w, ../assets/img/defense/unimog-1200.jpg 1200w, ../assets/img/defense/unimog-1672.jpg 1672w" sizes="(min-width: 1100px) 58vw, 96vw" width="1672" height="941" alt="An olive-green military truck with the ECOES charging box on its flatbed, the two charging hatches in the half next to the cab, charging a tracked unmanned ground vehicle in the field; a tank, an eight-wheeled armoured vehicle and a truck behind" fetchpriority="high">
+              </picture>
+            </figure>
+            <figure class="vault-slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+              <picture>
+                <source type="image/webp" srcset="../assets/img/defense/helicopter-800.webp 800w, ../assets/img/defense/helicopter-1200.webp 1200w, ../assets/img/defense/helicopter-1672.webp 1672w" sizes="(min-width: 1100px) 58vw, 96vw">
+                <img src="../assets/img/defense/helicopter-1200.jpg" srcset="../assets/img/defense/helicopter-800.jpg 800w, ../assets/img/defense/helicopter-1200.jpg 1200w, ../assets/img/defense/helicopter-1672.jpg 1672w" sizes="(min-width: 1100px) 58vw, 96vw" width="1672" height="941" alt="A military helicopter carrying the ECOES charging box on a four-point sling over green hills; the two shutters in the left half of the box are closed" fetchpriority="low" decoding="async">
+              </picture>
+            </figure>
+            <span class="vault-scan" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="vault-controls" hidden>
+          <button class="vault-dot" type="button" aria-label="Show photo 1" aria-current="true"><span class="vault-bar"><i></i></span></button>
+          <button class="vault-dot" type="button" aria-label="Show photo 2"><span class="vault-bar"><i></i></span></button>
+          <button class="vault-play" type="button" aria-label="Pause the slideshow" data-pause="Pause the slideshow" data-play="Play the slideshow">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="i-pause" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z"/><path class="i-play" d="M6.5 3.8 16 10l-9.5 6.2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="glass vault-gate">
         <p class="vault-text">Access to this area is restricted. Content contains tactical deployment documentation, defense-grade microgrid specifications (STANAG / Mil-STD compliance), and procurement data for<span translate="no"> ECOES Tactical Field Units </span>(120 kW – 300 kW).</p>
         <form class="vault-form" id="vault-form" novalidate data-empty="Please enter your Access Code." data-wrong="This Access Code is not valid. Please check it and try again." data-busy="Checking the Access Code …" data-nocrypto="This area needs a current browser (Chrome, Edge, Firefox or Safari) with JavaScript switched on.">
           <label for="vault-code"><b>Authorized Personnel Only. Please enter your Access Code.</b></label>

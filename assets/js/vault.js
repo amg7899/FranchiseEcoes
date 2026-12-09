@@ -4,6 +4,78 @@
 // data), fetched and decrypted with the same key once the content is open, so the gate page stays small.
 // A right code is kept for this tab only (sessionStorage), so both languages open without typing it again;
 // "Lock" forgets it. Texts come from data-* on the form, so EN and BG differ only in the markup.
+
+// The gate's photo screen (2026-12-09): two photos, one at a time; the next one is wiped in behind a scan line
+// and the blurred light behind the screen follows it. They change on their own only without reduced motion:
+// the bar of the photo on screen fills in 7 s (a CSS animation, paused on hover, on focus and by the pause
+// button) and its end turns to the next photo. The bars choose a photo; a swipe on the photo does too.
+(function () {
+  var stage = document.querySelector('.vault-stage');
+  if (!stage) return;
+  var box = stage.querySelector('.vault-slides');
+  var slides = stage.querySelectorAll('.vault-slide');
+  var dots = stage.querySelectorAll('.vault-dot');
+  var play = stage.querySelector('.vault-play');
+  var amb = document.querySelectorAll('.vault-amb img');
+  if (!box || slides.length < 2 || dots.length !== slides.length) return;
+  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var cur = 0, busy = false;
+
+  function go(n) {
+    n = (n + slides.length) % slides.length;
+    if (n === cur || busy) return;
+    var from = slides[cur], to = slides[n];
+    dots[cur].removeAttribute('aria-current');
+    dots[n].setAttribute('aria-current', 'true');
+    if (amb[cur]) amb[cur].classList.remove('is-on');
+    if (amb[n]) amb[n].classList.add('is-on');
+    cur = n;
+    box.classList.add('is-ready');
+    if (still) { from.classList.remove('is-on'); to.classList.add('is-on'); return; }
+    busy = true;
+    function done(e) {
+      if (e && e.target !== to) return;
+      to.removeEventListener('animationend', done);
+      clearTimeout(safety);
+      to.classList.remove('is-in');
+      from.classList.remove('is-on');
+      box.classList.remove('is-wiping');
+      busy = false;
+    }
+    var safety = setTimeout(done, 2000);
+    to.addEventListener('animationend', done);
+    to.classList.add('is-on', 'is-in');
+    box.classList.add('is-ready', 'is-wiping');
+  }
+
+  Array.prototype.forEach.call(dots, function (dot, i) {
+    dot.addEventListener('click', function () { go(i); });
+  });
+  var x0 = null;
+  box.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+  box.addEventListener('pointercancel', function () { x0 = null; });
+  box.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+  });
+
+  if (!still) {
+    stage.classList.add('is-auto');
+    stage.addEventListener('animationend', function (e) {
+      if (e.animationName === 'vault-fill' && !stage.closest('[hidden]')) go(cur + 1);
+    });
+    if (play) play.addEventListener('click', function () {
+      var paused = stage.classList.toggle('is-paused');
+      play.setAttribute('aria-label', play.getAttribute(paused ? 'data-play' : 'data-pause'));
+      box.setAttribute('aria-live', paused ? 'polite' : 'off');
+    });
+  } else {
+    box.setAttribute('aria-live', 'polite');
+  }
+  stage.querySelector('.vault-controls').hidden = false;
+})();
+
 (function () {
   var block = document.getElementById('vault');
   var form = document.getElementById('vault-form');
