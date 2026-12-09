@@ -2,8 +2,10 @@
 """Draws the two glowing line motifs of the site (standard-library Python, no dependencies).
 
   assets/img/v2/wire-multicharger.svg  the ECOES MultiCharger on its trailer as a see-through
-                                       wireframe (cabinet projection, so the side with the three
-                                       DC chargers keeps its true shape)
+                                       wireframe (cabinet projection, so the side with the two
+                                       DC chargers keeps its true shape); drawn mirrored, the
+                                       drawbar to the left as in the photos, the two hatches in
+                                       the half next to it (the generator is in the other half)
   assets/img/v2/wire-globe.svg         the globe of the ECOES JV logo, with London and Sofia
   assets/img/v2/wire-globe-network.svg the same globe as a built network: cities in the markets of the
                                        visualisation, linked; the network grows from Sofia when it loads
@@ -54,10 +56,12 @@ def fmt(v): return f'{v:.1f}'.rstrip('0').rstrip('.')
 S = 230.0                 # px per metre
 K, A = 0.42, math.radians(30)   # cabinet projection: depth drawn at 30 degrees, shortened
 OX, OY = 250.0, 760.0     # origin on the canvas (x = rear of the box, y = ground); centres the trailer
+MIRROR = 1627.0           # the canvas is mirrored about x = MIRROR / 2 (drawbar to the left, as in the
+                          # photos; 2026-12-08), the trailer centred on the canvas
 
 def P(x, y, z):
     X = x + z * K * math.cos(A); Y = y + z * K * math.sin(A)
-    return (OX + X * S, OY - Y * S)
+    return (MIRROR - (OX + X * S), OY - Y * S)
 
 def poly(points, closed=False):
     pts = [P(*p) for p in points]
@@ -86,17 +90,19 @@ def multicharger():
     # roof panel seams (seen from above at the projection angle)
     for x in [0.8, 1.6, 2.4]:
         back.append(poly([(x, y1, 0), (x, y1, D)]))
-    # three hatches with their DC chargers, ring lights and cables
-    for i, cx in enumerate([0.62, 1.6, 2.58]):
-        hw, hy0, hy1 = 0.31, 1.10, 1.80
+    # two hatches with their DC chargers and ring lights, in the half next to the drawbar (the generator
+    # is in the other half; client, 2026-12-08), each charger with two cables
+    for i, cx in enumerate([1.97, 2.73]):
+        hw, hy0, hy1 = 0.30, 1.10, 1.80
         detail.append(poly([(cx - hw, hy0, 0), (cx + hw, hy0, 0), (cx + hw, hy1, 0), (cx - hw, hy1, 0)], True))
         detail.append(poly([(cx - hw + .04, hy0 + .04, 0.06), (cx + hw - .04, hy0 + .04, 0.06), (cx + hw - .04, hy1 - .04, 0.06), (cx - hw + .04, hy1 - .04, 0.06)], True))
         detail.append(poly([(cx - .15, 1.22, 0.06), (cx + .15, 1.22, 0.06), (cx + .15, 1.68, 0.06), (cx - .15, 1.68, 0.06)], True))
         detail.append(circle_xy(cx, 1.50, 0.06, 0.055, 32))
-        # the cable hangs in a loop from the charger to its holster beside it
-        a = P(cx - .02, 1.22, 0.06); b = P(cx + .2, 1.16, 0.02)
-        c1 = P(cx - .06, 0.92, 0.0); c2 = P(cx + .26, 0.92, 0.0)
-        detail.append(f'M{fmt(a[0])} {fmt(a[1])} C{fmt(c1[0])} {fmt(c1[1])} {fmt(c2[0])} {fmt(c2[1])} {fmt(b[0])} {fmt(b[1])}')
+        # each cable hangs in a loop from the charger to its holster beside it, one to each side
+        for s in (1, -1):
+            a = P(cx + s * .05, 1.22, 0.06); b = P(cx + s * .2, 1.16, 0.02)
+            c1 = P(cx + s * .01, 0.90, 0.0); c2 = P(cx + s * .28, 0.90, 0.0)
+            detail.append(f'M{fmt(a[0])} {fmt(a[1])} C{fmt(c1[0])} {fmt(c1[1])} {fmt(c2[0])} {fmt(c2[1])} {fmt(b[0])} {fmt(b[1])}')
     # trailer: rails, cross members, drawbar, hitch, jockey wheel
     for z in [0.18, D - 0.18]:
         (chassis if z < 1 else back).append(poly([(-0.15, 0.72, z), (L + 0.15, 0.72, z)]))
