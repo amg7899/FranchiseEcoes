@@ -1641,52 +1641,53 @@ html.lightbox-open { overflow: hidden; }
 /* ---------- Defense (client, 2026-11-09): the gate asks for the access code, then the content opens
    (encrypted in the page, see tools/defense.py and assets/js/vault.js) ---------- */
 .vault-gate { max-width: 780px; margin: 0 auto; padding: clamp(28px, 4.4vw, 60px); }
-/* the gate as a screen (client, 2026-12-09: "the two pictures next to / behind the container with the code,
-   like a hero, modern and futuristic"): the title, the two photos in a framed window (one at a time, the next
-   wiped in behind a scan line, see vault.js) and the code pane beside them (under them below 1100px); behind
-   all of it the light of the photo on screen, blurred */
+/* the gate as a screen (client, 2026-12-09: "the two pictures next to / behind the container with the code, like a
+   hero, modern and futuristic"; then "I don't like the pictures changing, when you come in both should be visible"):
+   the title, the two photos side by side in one sight-like frame (they are scanned in once, one after the other,
+   when the page opens; nothing moves after that) and the code pane under them as a wide strip, the text beside the
+   form from 1000px; behind all of it the light of the two photos, blurred */
 .vault-hero { padding: calc(var(--header-h) + 8px) 0 clamp(48px, 6vw, 96px); }
-/* The whole photo on the first screen (client, 2026-12-09, after seeing it cut off on laptops): on short
-   windows the headline and the space round it come down a little (the --vh terms; nothing changes from about
-   900px of height), and beside the pane the photo is never wider than --fit-w, the width at which it ends one
-   controls gap (--ctrl-gap) above the bottom of the window: its corner marks show whole and the controls start
-   right at the edge (on small laptops they are just below it, never cut through). --photo-top adds up what
-   stands above the photo with the page at the top: the hero's padding, the screen's, the one-line title and
-   division (line heights 1.1 and 1.3, see .vault-title/.vault-division) and the gap. */
+/* Both photos whole on the first screen (client, same day): on short windows the headline and the space round it
+   come down a little (the --vh terms; nothing changes from about 900px of height), and the pair is never wider than
+   two --fit-w, the width at which a photo ends one --edge above the bottom of the window, its corner marks included
+   (on wide windows the pair is narrower than that anyway; phones show them one above the other, full width).
+   --photo-top adds up what stands above the photos with the page at the top: the hero's padding, the screen's, the
+   one-line title and division (line heights 1.1 and 1.3, see .vault-title/.vault-division) and the gap. */
 .vault-screen {
   --vh: 1vh;
   --pad: clamp(18px, 3.4vw, 56px);
   --pad-top: min(var(--pad), calc(5.4 * var(--vh)));
-  --gap-x: clamp(28px, 3.2vw, 56px);
   --gap-y: min(clamp(22px, 2.6vw, 40px), calc(4.2 * var(--vh)));
   --title: clamp(30px, min(4.1vw, calc(7.2 * var(--vh))), 60px);
   --division: clamp(16px, min(1.45vw, calc(2.35 * var(--vh))), 21px);
   --division-gap: clamp(8px, 1vw, 14px);
-  --ctrl-gap: clamp(12px, 1.4vw, 18px);
+  --shot-gap: clamp(12px, 1.6vw, 24px);
+  --edge: clamp(12px, 1.4vw, 18px);
   --photo-top: calc(var(--header-h) + 8px + var(--pad-top) + var(--title) * 1.1 + var(--division-gap) + var(--division) * 1.3 + var(--gap-y));
-  --fit-w: calc((100 * var(--vh) - var(--photo-top) - var(--ctrl-gap)) * 1672 / 941);
+  --fit-w: calc((100 * var(--vh) - var(--photo-top) - var(--edge)) * 1672 / 941);
   position: relative; isolation: isolate; overflow: clip;
-  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-y) var(--gap-x);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-y);
   margin: 0 clamp(8px, 1.4vw, 22px);
   padding: var(--pad-top) max(var(--pad), (100% - 1480px) / 2) calc(var(--pad) + 4px);
   border-radius: clamp(24px, 3.2vw, 48px);
   background: var(--ground);
   box-shadow: inset 0 0 0 1px var(--line);
 }
+@supports (height: 1svh) { .vault-screen { --vh: 1svh; } }
+/* the light behind: the truck's on the left, the helicopter's on the right (on phones above and below), meeting softly */
 .vault-amb { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.vault-amb img { position: absolute; top: -4%; left: -4%; width: 108%; max-width: none; height: 108%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
-.vault-amb img.is-on { opacity: .7; }
+.vault-amb img { position: absolute; top: -4%; width: 66%; max-width: none; height: 108%; object-fit: cover; opacity: .7; }
+.vault-amb img:first-child { left: -4%; -webkit-mask-image: linear-gradient(90deg, #000 64%, transparent); mask-image: linear-gradient(90deg, #000 64%, transparent); }
+.vault-amb img:last-child { right: -4%; -webkit-mask-image: linear-gradient(270deg, #000 64%, transparent); mask-image: linear-gradient(270deg, #000 64%, transparent); }
 .vault-amb::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(var(--ground-rgb), .86), rgba(var(--ground-rgb), .52) 50%, rgba(var(--ground-rgb), .8));
 }
-@supports (height: 1svh) { .vault-screen { --vh: 1svh; } }
 .vault-headline .vault-title { font-size: var(--title); text-wrap: balance; }
 .vault-headline .vault-division { margin: var(--division-gap) 0 0; font-size: var(--division); }
-.vault-stage { position: relative; min-width: 0; }
-.vault-window { position: relative; }
-/* four corner marks round the photo, like a sight's frame; they close in once when the page opens */
-.vault-window::after {
+/* the pair in one frame: four corner marks round both photos, like a sight's frame */
+.vault-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--shot-gap); }
+.vault-stage::after {
   --l: clamp(16px, 1.9vw, 28px); --t: 2px;
   content: ""; position: absolute; z-index: 3; inset: calc(-1 * clamp(7px, .8vw, 12px)); pointer-events: none;
   background:
@@ -1699,75 +1700,46 @@ html.lightbox-open { overflow: hidden; }
     linear-gradient(var(--signal) 0 0) bottom right / var(--l) var(--t) no-repeat,
     linear-gradient(var(--signal) 0 0) bottom right / var(--t) var(--l) no-repeat;
 }
-.vault-slides {
-  position: relative; overflow: hidden; aspect-ratio: 1672 / 941; touch-action: pan-y;
+.vault-shot {
+  position: relative; overflow: hidden; aspect-ratio: 1672 / 941;
   border-radius: clamp(12px, 1.4vw, 20px); background: rgba(0, 0, 0, .25);
   box-shadow: 0 34px 60px -40px rgba(0, 0, 0, .75);
 }
-.vault-slides::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); pointer-events: none; }
-.vault-slide { position: absolute; inset: 0; margin: 0; visibility: hidden; }
-.vault-slide.is-on { visibility: visible; }
-.vault-slide picture, .vault-slide img { display: block; width: 100%; height: 100%; }
-.vault-slide img { object-fit: cover; }
-.vault-slide.is-in { z-index: 1; animation: vault-wipe 1.05s cubic-bezier(.65, 0, .35, 1) both; }
-@keyframes vault-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-/* the scan line at the edge of the incoming photo, with a faint wash behind it */
+.vault-shot::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); pointer-events: none; }
+.vault-shot picture, .vault-shot img { display: block; width: 100%; height: 100%; }
+.vault-shot img { object-fit: cover; }
+/* the scan line at the edge of the photo coming in, with a faint wash behind it (only while the page opens) */
 .vault-scan { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform: translateX(-101%); }
 .vault-scan::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: min(24%, 180px); background: linear-gradient(90deg, rgba(var(--scan-rgb, 76, 195, 255), 0), rgba(var(--scan-rgb, 76, 195, 255), .22)); }
 .vault-scan::after { content: ""; position: absolute; top: 0; bottom: 0; right: -1px; width: 2px; background: var(--signal); }
-.vault-slides.is-wiping .vault-scan { animation: vault-scan 1.05s cubic-bezier(.65, 0, .35, 1) both; }
-@keyframes vault-scan { 0% { transform: translateX(-100%); opacity: 1; } 86% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
-/* one bar per photo (the one on screen fills while it stays) and the pause button */
-.vault-controls { display: flex; align-items: center; gap: 4px; margin-top: var(--ctrl-gap); }
-.vault-controls[hidden] { display: none; }
-.vault-dot { display: grid; place-items: center; width: clamp(60px, 6vw, 88px); height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: none; cursor: pointer; }
-.vault-bar { display: block; width: 100%; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, .42); }
-.vault-bar i { display: block; height: 100%; background: var(--signal); transform: scaleX(0); transform-origin: left; }
-.vault-dot[aria-current="true"] .vault-bar i { transform: none; }
-.vault-dot:hover .vault-bar { background: rgba(255, 255, 255, .6); }
-.vault-stage.is-auto .vault-dot[aria-current="true"] .vault-bar i { animation: vault-fill 7s linear both; }
-.vault-stage.is-auto:is(:hover, :focus-within, .is-paused) .vault-dot[aria-current="true"] .vault-bar i { animation-play-state: paused; }
-@keyframes vault-fill { from { transform: scaleX(0); } to { transform: none; } }
-.vault-play {
-  display: grid; place-items: center; width: 44px; height: 44px; margin-left: 6px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-  color: var(--text-hi); background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+@media (min-width: 700px) {
+  .vault-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: calc(2 * var(--fit-w) + var(--shot-gap)); }
 }
-.vault-play:hover { background: rgba(255, 255, 255, .13); }
-.vault-play svg { width: 16px; height: 16px; fill: currentColor; }
-.vault-play .i-play, .vault-stage.is-paused .vault-play .i-pause { display: none; }
-.vault-stage.is-paused .vault-play .i-play { display: inline; }
-.vault-stage:not(.is-auto) .vault-play { display: none; }
+@media (max-width: 699px) {
+  .vault-amb img { width: 108%; height: 60%; }
+  .vault-amb img:first-child { top: -4%; -webkit-mask-image: linear-gradient(180deg, #000 64%, transparent); mask-image: linear-gradient(180deg, #000 64%, transparent); }
+  .vault-amb img:last-child { top: auto; bottom: -4%; -webkit-mask-image: linear-gradient(0deg, #000 64%, transparent); mask-image: linear-gradient(0deg, #000 64%, transparent); }
+}
+/* the pane as a strip under the photos; from 1000px the text on the left, the code field and the request on the right */
 .vault-screen > .vault-gate { max-width: none; margin: 0; padding: clamp(24px, 3vw, 44px); }
-/* beside the pane from 1100px, and from 900px on screens wider than tall (tablets across), where the photo above
-   the pane would not fit; the photo takes 1.55 parts to the pane's 1 unless the height says less (--fit-w), never
-   less than 46%, and the pane keeps 380px */
-@media (min-width: 1100px), (min-width: 900px) and (orientation: landscape) {
-  .vault-screen {
-    grid-template-columns:
-      max(calc((100% - var(--gap-x)) * .46), min(calc((100% - var(--gap-x)) * .6078), calc(100% - var(--gap-x) - 380px), var(--fit-w)))
-      minmax(380px, 1fr);
-    grid-template-areas: "head head" "stage gate"; align-items: start;
-  }
-  .vault-headline { grid-area: head; }
-  .vault-stage { grid-area: stage; }
-  .vault-screen > .vault-gate { grid-area: gate; }
+@media (min-width: 1000px) {
+  .vault-screen > .vault-gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 2.6vw, 44px); align-items: start; }
+  .vault-gate .vault-access { padding-left: clamp(24px, 2.6vw, 44px); border-left: 1px solid var(--line); }
+  .vault-gate .vault-access .vault-form { margin: 0; padding: 0; border-top: 0; }
 }
-/* the page opens with one move: the frame closes in and the first photo is scanned in (until the first change,
-   when vault.js marks the slides .is-ready) */
+/* the page opens with one move: the frame closes in and the two photos are scanned in, the second a little later */
 @media (prefers-reduced-motion: no-preference) {
-  .vault-window::after { animation: vault-lock .8s cubic-bezier(.2, .8, .2, 1) .1s both; }
-  .vault-slides:not(.is-ready) .vault-slide:first-child { animation: vault-wipe-load 1s cubic-bezier(.65, 0, .35, 1) .15s both; }
-  .vault-slides:not(.is-ready) .vault-scan { animation: vault-scan-load 1s cubic-bezier(.65, 0, .35, 1) .15s both; }
-  @keyframes vault-lock { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: none; } }
-  @keyframes vault-wipe-load { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes vault-scan-load { 0% { transform: translateX(-100%); opacity: 1; } 86% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vault-amb img { transition: none; }
+  .vault-stage::after { animation: vault-lock .8s cubic-bezier(.2, .8, .2, 1) .1s both; }
+  .vault-shot picture { animation: vault-wipe 1s cubic-bezier(.65, 0, .35, 1) .15s both; }
+  .vault-shot .vault-scan { animation: vault-scan 1s cubic-bezier(.65, 0, .35, 1) .15s both; }
+  .vault-shot + .vault-shot :is(picture, .vault-scan) { animation-delay: .5s; }
+  @keyframes vault-lock { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+  @keyframes vault-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes vault-scan { 0% { transform: translateX(-100%); opacity: 1; } 86% { opacity: 1; } 100% { transform: translateX(0); opacity: 0; } }
 }
 @media (forced-colors: active) {
   .vault-amb, .vault-scan { display: none; }
-  .vault-window::after { forced-color-adjust: none; }
+  .vault-stage::after { forced-color-adjust: none; }
 }
 .vault-title { margin: 0; font: 500 clamp(28px, 3.4vw, 46px)/1.1 var(--font-display); letter-spacing: -.03em; color: var(--text-hi); }
 .vault-division { margin: 10px 0 24px; font: 400 clamp(16px, 1.3vw, 19px)/1.3 var(--font-display); letter-spacing: .04em; color: var(--text); }
