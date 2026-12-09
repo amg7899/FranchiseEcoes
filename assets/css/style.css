@@ -1825,7 +1825,7 @@ html.lightbox-open { overflow: hidden; }
 .footer-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .footer-company { flex: 1 1 260px; margin: 0; font: 400 16px/1.4 var(--font-display); letter-spacing: .06em; color: var(--text); }
 .footer-offices { display: grid; gap: 32px; padding: 40px 0; grid-template-columns: minmax(0, 1fr); }
-/* London, Sofia, E-mail and, on the right, ECOES JV (client, 2026-12-09): two by two, four in a row on wide screens
+/* London, Sofia, ECOES JV and E-mail (client, 2026-12-09; JV and E-mail swapped the same day): two by two, four in a row on wide screens
    (each column as wide as its longest line, the room left over between them) */
 @media (min-width: 760px) {
   .footer-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
