@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """The ECOES Franchise brochure (A4), a short ad for e-mail and print (client, 2026-11-16: "a 2-page PDF with
 the best slogans and the strongest points of both variants; the full-site PDF freezes the system"); four pages since
-2026-12-03: page 3 "Financing" (FIN below: the ~10% start, the self-funding example and the "Important" note on the
-charging price, condensed from the Financing page at the client's request), page 4 "For investors" (since 2026-11-23,
-our short version of the client's comparison: INV below; client: "start with За инвеститори, readable, shortened to
-the strongest arguments, not word for word").
+2026-12-03: page 3 "Financing" (FIN below: the "Important" note on the charging price and the remaining options, condensed
+from the Financing page; until 2026-12-16 also the ~10% start and its self-funding example, withdrawn by the client),
+page 4 "For investors" (since 2026-11-23, our short version of the client's comparison, which is the section #investors of
+Financing since 2026-12-16: INV below; client: "start with За инвеститори, readable, shortened to the strongest arguments,
+not word for word").
 Pages 1-2 take every sentence from the site's own pages (EN + BG), so the brochure says exactly what the site says, except
 the opening lines at the top of page 1 (AUDIENCE: the client's text for the PDF, 2026-11-16; English ours); pages 3-4 are
-our short versions of the Financing and Investors pages, with their figures unchanged.
+our short versions of the Financing page (its options and its #investors section), with their figures unchanged.
 
   python3 tools/brochure/build.py              -> tools/brochure/bg.html, en.html (+ img/, generated)
   node tools/brochure/render.js <lang> <out.pdf> [png-dir]     (site served on :8765, e.g. scratch serve.sh)
@@ -148,66 +149,36 @@ INV = {
 
 # Page 3 "Financing" (client, 2026-12-03: "the new things – that the client can start with only 10 thousand euros for the
 # leases, and the one about the pricier power – put them in the brochure; shorter texts, but hooking and professional;
-# don't spoil the layout; add a page if needed"): our short version of the Financing page (#page-title is the kicker),
-# its figures unchanged, the full text stays on the page. The bar shows the base price of 100.000 EUR as the page
-# splits it: the hardware half (20% of it down = 10% of the price, 40% leased) and the licence half (instalments).
+# don't spoil the layout; add a page if needed"): our short version of the Financing page (#page-title is the kicker).
+# 2026-12-16 the client withdrew the ~10% start (lease + instalments) and the 50% + 50% payment ("we will not work this
+# way"; 30% deposit and 70% on delivery go in the offer, not on the site or here): the page now leads with the price of
+# charging (the "Important" note, as the deep green screen), then the two remaining options and the calculator.
 FIN = {
     'bg': dict(
-        title='Старт само с ~10% самоучастие',
-        big='≈ 10.000', big_cap='самоучастие при базова цена 100.000 EUR',
-        lead='Хибридна схема: лизинг за хардуера и директно разсрочено плащане за франчайз лиценза – подобно на покупка на автомобил на лизинг.',
-        halves=('Хардуер – 50%', 'Франчайз лиценз, софтуер и ноу-хау – 50%'),
-        segs=('лизинг', '12 или 24 вноски'),
-        hw='<b>≈ 10.000 EUR самоучастие</b> (20% от хардуера), а останалите ≈ 40.000 EUR – на лизинг за 12 до 60 месеца. '
-           'Одобрението и лихвените условия се определят от лизингодателя.',
-        lic='<b>12 или 24 равни месечни вноски</b> директно към ECOES JV, без банково или лизингово одобрение.',
-        ex='Изплащане от оборота още при 10% натовареност',
-        eq=[('≈ 5.184', 'брутна печалба на месец'),
-            ('≈ 3.000', 'месечни вноски: лизинг за 48 месеца, лиценз на 24 вноски'),
-            ('≈ 2.000', 'положителен паричен поток всеки месец')],
-        basis='≈ 2,4 часа зареждане на ден при 120 kW и брутен марж около 0,60 EUR/kWh. Примерът е ориентировъчен: реалният '
-              'резултат зависи от локацията, натовареността, цената на горивото и цената на зареждането.',
-        imp='Важно: цената на зареждането',
+        title='Цената на зареждането',
+        imp='Важно',
         imp_points=[('Без ценова конкуренция', 'Цената не се сравнява с домашните тарифи: мощно DC зареждане по магистрали, '
                      'в курорти и индустриални зони, където мрежата не стига.'),
                     ('Добавена стойност', 'Клиентите приемат по-високата тарифа като цената на горивото по магистралите – '
                      'срещу бързо и сигурно зареждане по пътя.'),
                     ('Пълна свобода в цените', 'Цените, на kWh или на сесия, определяте вие: по-високи на транзитни точки, '
                      'преференциални за клиентите на вашия хотел или обект.')],
-        opts=[('Плащане 50% + 50%', '50% авансово, а останалите 50% – директно разсрочени за 12 до 24 месеца, без лизингово '
-               'одобрение. Станцията носи приходи, докато се изплаща.'),
-              ('Застраховане', 'Пълно съдействие чрез международни брокери: имуществени (кражба, вандализъм, бедствия, аварии) '
+        opts=[('Застраховане', 'Пълно съдействие чрез международни брокери: имуществени (кражба, вандализъм, бедствия, аварии) '
                'и финансови застраховки (лизинг, кредит).'),
               ('Обратно изкупуване', 'Договорна опция за 50% от покупната цена между 1-вата и 3-тата година, след като '
                'съоръжението и франчайз договорът са изцяло изплатени.')],
         calc='Вижте печалбата при натовареност 25%, 50% и 75% в калкулатора на печалбата.',
         qr='Калкулатор на печалбата'),
     'en': dict(
-        title='Launch with only ~10% down payment',
-        big='≈ 10,000', big_cap='down payment at a base price of 100,000 EUR',
-        lead='A hybrid model: leasing for the hardware and deferred payment for the franchise licence – like leasing a '
-             'standard company car.',
-        halves=('Hardware – 50%', 'Franchise licence, software and know-how – 50%'),
-        segs=('leasing', '12 or 24 instalments'),
-        hw='<b>≈ 10,000 EUR down payment</b> (20% of the hardware), the remaining ≈ 40,000 EUR leased over 12 to 60 months. '
-           'Approval and interest terms are set by the lessor.',
-        lic='<b>12 or 24 equal monthly instalments</b> directly with ECOES JV, with no bank or leasing approval required.',
-        ex='Self-funding from just 10% load',
-        eq=[('≈ 5,184', 'gross profit a month'),
-            ('≈ 3,000', 'monthly payments: a 48-month lease, the licence in 24 instalments'),
-            ('≈ 2,000', 'positive cash flow every month')],
-        basis='≈ 2.4 charging hours a day at 120 kW and a gross margin of about 0.60 EUR/kWh. This example is indicative: '
-              'actual results depend on location, load, fuel prices and charging tariffs.',
-        imp='Important: the price of charging',
+        title='The price of charging',
+        imp='Important',
         imp_points=[('No price competition', 'The price is not compared with home or city tariffs: high-power DC charging on '
                      'highways, at resorts and in industrial zones where the grid falls short.'),
                     ('Added value for drivers', 'Customers accept the higher tariff like the price of fuel on the highway – for '
                      'fast, reliable charging on the road.'),
                     ('Full pricing freedom', 'You set the prices, per kWh or per session: higher at busy transit points, '
                      'preferential for the customers of your hotel or business.')],
-        opts=[('50% + 50% payment', '50% upfront and the other 50% deferred directly over 12 to 24 months, with no leasing '
-               'approval. The station earns while it is being paid off.'),
-              ('Insurance', 'Full assistance through international brokers: property (theft, vandalism, disasters, failures) '
+        opts=[('Insurance', 'Full assistance through international brokers: property (theft, vandalism, disasters, failures) '
                'and financial insurance (lease, credit).'),
               ('Guaranteed buy-back', 'A contractual option at 50% of the purchase price between the 1st and 3rd year, once the '
                'equipment and the franchise agreement are paid in full.')],
@@ -254,8 +225,8 @@ def texts(lang):
     t['preorder'] = 'Предварителна заявка' if lang == 'bg' else 'Pre-order'
     foot = load(p + 'contact-us/index.html').select_one('footer')
     t['foot'] = txt(foot)
-    # page 3: our short text (INV) and the labels of the document's battery picture, as on the Investors page
-    inv = load(p + 'investors/index.html').find('main')
+    # page 4: our short text (INV) and the labels of the document's battery picture, as in Financing #investors
+    inv = load(p + 'financing/index.html').select_one('#investors')
     t['inv_fig'] = {f['class'][0]: flat(f.figcaption) for f in inv.select('.bat-fig figure')}   # bat-grid, bat-trucks, bat-trafo
     t['inv_grid'] = inv.select_one('.box-grid')['aria-label']
     return t
@@ -284,10 +255,6 @@ def page(lang, t, img):
     f = FIN[lang]
     qc = segno.make(SITE + ('bg/' if L else '') + 'calculator/', error='m')
     qc_svg = qc.svg_inline(dark='#062925', light='#ffffff', border=4, omitsize=True)
-    ops = ('−', '=')
-    eq = ''.join((f'<span class="op">{ops[i - 1]}</span>' if i else '')
-                 + f'<div class="{"c res" if i == 2 else "c"}"><p class="v">{fx(v)}<small> EUR</small></p><p class="l">{fx(esc(l))}</p></div>'
-                 for i, (v, l) in enumerate(f['eq']))
     icon = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
             'aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 7.5v5.5"/><path d="M12 16.6h0" stroke-width="2.6"/></svg>')
     phones_bg = [('Моб./WhatsApp', '+359 889988042'), ('Телефон и WhatsApp', '+44 7460659111')]
@@ -420,54 +387,25 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 .inv-close .pay {{ font-size: 12pt; font-weight: 700; line-height: 1.4; color: var(--ink); }}
 .inv-close .inv-statement {{ margin-top: 1.6mm; font-family: "Unbounded"; font-weight: 500; font-size: 13pt; line-height: 1.3; color: var(--pine); }}
 .qr p small {{ display: block; font-family: "Wix Madefor Text"; font-weight: 500; font-size: 8.6pt; color: var(--text); }}
-/* page 3: financing */
-.page--fin {{ gap: 3mm; justify-content: space-between; }}
+/* page 3: financing (2026-12-16: the price of charging as the screen, then the two options) */
+.page--fin {{ gap: 5mm; justify-content: space-between; }}
 .page--fin .top {{ margin-bottom: 0; }}
-.fin-head .kicker {{ margin-bottom: 1.8mm; }}
-.fin-title {{ font-family: "Unbounded"; font-weight: 500; font-size: 22pt; line-height: 1.12; color: var(--ink); letter-spacing: -.012em; }}
-.fin-screen {{ background: var(--deep); color: #dceae4; border-radius: 5mm; padding: 6.5mm 7mm 6mm; }}
-.fin-top {{ display: grid; grid-template-columns: max-content 1fr; gap: 9mm; align-items: end; }}
-.fin-big {{ font-family: "Unbounded"; font-weight: 300; font-size: 31pt; line-height: 1; color: #ffffff; letter-spacing: -.015em; white-space: nowrap; }}
-.fin-big small {{ font-size: 13pt; font-weight: 400; color: #dceae4; letter-spacing: 0; }}
-.fin-big-cap {{ margin-top: 2mm; font-size: 9.8pt; line-height: 1.35; font-weight: 600; color: var(--mint); }}
-.fin-lead {{ font-size: 10.4pt; line-height: 1.45; color: #dceae4; text-wrap: pretty; }}
-.fin-labels, .fin-bar, .fin-halves {{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4mm; }}
-.fin-labels {{ margin-top: 5mm; }}
-.fin-labels span {{ font-size: 9.4pt; font-weight: 600; line-height: 1.25; color: #ffffff; }}
-.fin-labels > span::after {{ content: ""; display: block; height: 1.8mm; margin-top: 1.4mm; border: .35mm solid #4f8f7e; border-bottom: 0; border-radius: .8mm .8mm 0 0; }}
-.fin-bar {{ height: 9.5mm; margin-top: .8mm; }}
-.fin-bar .half {{ display: flex; gap: .6mm; }}
-.fin-bar span {{ display: flex; align-items: center; gap: 1.6mm; padding: 0 3mm; font-size: 9.4pt; font-weight: 500; white-space: nowrap; overflow: hidden; }}
-.fin-bar b {{ font-family: "Unbounded"; font-weight: 500; font-size: 10pt; }}
-.fin-bar .s1 {{ flex: 20 1 0; background: var(--mint); color: var(--deep); border-radius: 2mm 0 0 2mm; }}
-.fin-bar .s2 {{ flex: 80 1 0; background: #2b6b5d; color: #ffffff; }}
-.fin-bar .s3 {{ flex: 1 1 0; background: #1d5248; color: #ffffff; border-radius: 0 2mm 2mm 0; }}
-.fin-halves {{ margin-top: 2.6mm; }}
-.fin-halves p {{ font-size: 9.6pt; line-height: 1.4; color: #dceae4; padding-right: 5mm; text-wrap: pretty; }}
-.fin-halves b {{ font-weight: 700; color: #ffffff; }}
-.fin-ex {{ margin-top: 4mm; padding-top: 3.6mm; border-top: .3mm solid #2c5a51; }}
-.fin-ex h3 {{ font-family: "Unbounded"; font-weight: 500; font-size: 11.5pt; line-height: 1.25; color: #ffffff; margin-bottom: 2.6mm; }}
-.fin-eq {{ display: grid; grid-template-columns: 1fr auto 1.25fr auto 1fr; gap: 0 4mm; align-items: start; }}
-.fin-eq .v {{ font-family: "Unbounded"; font-weight: 300; font-size: 19pt; line-height: 1.05; color: #ffffff; white-space: nowrap; letter-spacing: -.01em; }}
-.fin-eq .v small {{ font-size: 10pt; font-weight: 400; color: #dceae4; letter-spacing: 0; }}
-.fin-eq .l {{ margin-top: 1.4mm; font-size: 9.2pt; line-height: 1.35; color: #dceae4; text-wrap: pretty; }}
-.fin-eq .op {{ font-family: "Unbounded"; font-weight: 300; font-size: 19pt; line-height: 1.05; color: var(--mint); }}
-.fin-eq .res .v {{ font-weight: 500; color: var(--mint); }}
-.fin-eq .res .l {{ font-weight: 600; color: #ffffff; }}
-.fin-basis {{ margin-top: 3mm; font-size: 8.8pt; line-height: 1.38; color: #dceae4; }}
-.fin-imp {{ background: #e3f3ea; border: .3mm solid #bfe0cf; border-radius: 4mm; padding: 4.4mm 5mm 4.8mm; }}
-.fin-imp h3 {{ display: flex; align-items: center; gap: 2.2mm; font-family: "Unbounded"; font-weight: 500; font-size: 11.5pt; line-height: 1.2; color: var(--ink); margin-bottom: 3.2mm; }}
-.fin-imp h3 svg {{ flex: none; width: 6mm; height: 6mm; color: var(--pine); }}
-.fin-imp ul {{ list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }}
-.fin-imp li {{ font-size: 9.6pt; line-height: 1.38; color: var(--text); padding: 0 3.2mm; border-left: .3mm solid #bfe0cf; text-wrap: pretty; }}
-.fin-imp li:first-child {{ padding-left: 0; border-left: 0; }}
-.fin-imp li:last-child {{ padding-right: 0; }}
-.fin-imp li b {{ display: block; margin-bottom: 1.2mm; font-family: "Unbounded"; font-weight: 500; font-size: 9.4pt; line-height: 1.25; color: var(--pine); }}
+.fin-head .kicker {{ margin-bottom: 2mm; }}
+.fin-title {{ font-family: "Unbounded"; font-weight: 500; font-size: 26pt; line-height: 1.1; color: var(--ink); letter-spacing: -.012em; }}
+.fin-screen {{ background: var(--deep); color: #dceae4; border-radius: 5mm; padding: 7mm 8mm 3mm; }}
+.fin-label {{ display: flex; align-items: center; gap: 2.4mm; font-family: "Unbounded"; font-weight: 500; font-size: 12pt; line-height: 1.2; color: #ffffff; margin-bottom: 1.5mm; }}
+.fin-label svg {{ flex: none; width: 6.5mm; height: 6.5mm; color: var(--mint); }}
+.fin-points {{ list-style: none; }}
+.fin-points li {{ display: grid; grid-template-columns: 56mm 1fr; gap: 7mm; padding: 5.5mm 0; border-top: .3mm solid #2c5a51; }}
+.fin-points li:first-child {{ border-top: 0; }}
+.fin-points b {{ font-family: "Unbounded"; font-weight: 500; font-size: 13.5pt; line-height: 1.25; color: var(--mint); }}
+.fin-points li > span {{ font-size: 12pt; line-height: 1.5; color: #dceae4; text-wrap: pretty; }}
 .page--fin .ann p {{ text-wrap: pretty; }}
-.fin-opts {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }}
-.fin-opts h3 {{ font-family: "Unbounded"; font-weight: 500; font-size: 9.6pt; line-height: 1.22; color: var(--ink); margin-bottom: 1.1mm; padding-left: 4.2mm; position: relative; }}
-.fin-opts h3::before {{ content: ""; position: absolute; left: 0; top: 1.3mm; width: 2mm; height: 2mm; border-radius: 50%; background: var(--leaf); }}
-.fin-opts p {{ font-size: 9.2pt; line-height: 1.36; text-wrap: pretty; padding-left: 4.2mm; color: var(--text); }}
+.fin-opts {{ display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }}
+.fin-opts > div {{ background: var(--paper); border: .3mm solid var(--line); border-radius: 4mm; padding: 5mm 6mm 5.5mm; }}
+.fin-opts h3 {{ font-family: "Unbounded"; font-weight: 500; font-size: 12pt; line-height: 1.22; color: var(--ink); margin-bottom: 2mm; padding-left: 4.6mm; position: relative; }}
+.fin-opts h3::before {{ content: ""; position: absolute; left: 0; top: 1.6mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--leaf); }}
+.fin-opts p {{ font-size: 11pt; line-height: 1.45; text-wrap: pretty; color: var(--text); }}
 </style></head><body>
 <section class="page">
   <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu</span></div>
@@ -506,15 +444,8 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 <section class="page page--fin">
   <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu/{'bg/' if L else ''}financing/</span></div>
   <div class="fin-head"><p class="kicker">{esc(t['fin_title'])}</p><h2 class="fin-title">{fx(esc(f['title']))}</h2></div>
-  <div class="fin-screen">
-    <div class="fin-top"><div><p class="fin-big">{fx(f['big'])}<small> EUR</small></p><p class="fin-big-cap">{fx(esc(f['big_cap']))}</p></div>
-      <p class="fin-lead">{fx(esc(f['lead']))}</p></div>
-    <div class="fin-labels"><span>{fx(esc(f['halves'][0]))}</span><span>{fx(esc(f['halves'][1]))}</span></div>
-    <div class="fin-bar"><div class="half"><span class="s1"><b>10%</b></span><span class="s2"><b>40%</b> {esc(f['segs'][0])}</span></div><div class="half"><span class="s3"><b>50%</b> {fx(esc(f['segs'][1]))}</span></div></div>
-    <div class="fin-halves"><p>{fx(f['hw'])}</p><p>{fx(f['lic'])}</p></div>
-    <div class="fin-ex"><h3>{fx(esc(f['ex']))}</h3><div class="fin-eq">{eq}</div><p class="fin-basis">{fx(esc(f['basis']))}</p></div>
-  </div>
-  <div class="fin-imp"><h3>{icon}{esc(f['imp'])}</h3><ul>{''.join(f'<li><b>{fx(esc(a))}</b>{fx(esc(b))}</li>' for a, b in f['imp_points'])}</ul></div>
+  <div class="fin-screen"><p class="fin-label">{icon}{esc(f['imp'])}</p>
+    <ul class="fin-points">{''.join(f'<li><b>{fx(esc(a))}</b><span>{fx(esc(b))}</span></li>' for a, b in f['imp_points'])}</ul></div>
   <div class="fin-opts">{''.join(f'<div><h3>{fx(esc(a))}</h3><p>{fx(esc(b))}</p></div>' for a, b in f['opts'])}</div>
   <div class="cta">
     <div class="ann"><p>{esc(t['fin_notice'])}</p><p>{fx(esc(f['calc']))}</p></div>
@@ -522,7 +453,7 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
   </div>
 </section>
 <section class="page page--inv">
-  <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu/{'bg/' if L else ''}investors/</span></div>
+  <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu/{'bg/' if L else ''}financing/</span></div>
   <div class="inv-head"><h2 class="inv-kicker">{esc(v['kicker'])}</h2><p class="inv-title">{nb(esc(v['title'])).replace('ECOES MultiCharger Box', '<span class="nw">ECOES MultiCharger Box</span>')}<small>{esc(v['sub'])}</small></p></div>
   <p class="inv-hook">{nb(v['hook'])}</p>
   <table class="inv-table"><colgroup><col class="m"><col class="b"><col></colgroup>
