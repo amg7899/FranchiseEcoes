@@ -4,8 +4,8 @@
 // price in stationary mode; it sells at the selling price (1,20 / 0,90 EUR/kWh); the MultiCharger Mobile in mobile
 // mode adds the forecast customer-service income (200 EUR a day at 100% load, in proportion: 20 EUR at 10%);
 // a month is 30 days and a year 12 months, as in the tables. On top come the visitor's own other costs and the
-// financing: own funds, the 50% instalments over 12–24 months of the Financing page, or a lease on the lessor's
-// terms. Out come the gross profit, the payment, what is left each month, the payback, the payment cover, the
+// financing: own funds or a lease on the lessor's terms (the 50% instalments of the Financing page until the client
+// withdrew them, 2026-12-16). Out come the gross profit, the payment, what is left each month, the payback, the payment cover, the
 // cumulative cash flow (drawn to the real pixel width, so its labels stay 14px) and one month as a statement.
 // The scenario goes to the contact form as a ready message (?topic=finance&calc=…).
 (function () {
@@ -32,7 +32,6 @@
     energyGrid: 'ток от мрежата ', energyDiesel: 'дизел ', saleLine: 'Продажна цена на DC тока',
     serviceLine: function (v) { return 'Обслужване на клиенти: ' + v + ' EUR/ден при 100% натовареност (прогноза)'; },
     stationPrice: 'Цена на станцията', byOffer: 'по оферта', financing: 'Финансиране', own: 'собствени средства',
-    split: function (n, r) { return 'разсрочено плащане на 50% за ' + n + ' месеца' + (r ? ', лихва ' + r + '% годишно' : ''); },
     lease: function (d, r, t) { return 'лизинг, самоучастие ' + d + '%, лихва ' + r + '% годишно, ' + t + ' месеца'; },
     perMonth: ' на месец', grossLine: 'Брутна печалба', paymentLine: 'Месечна вноска', leftLine: 'Остава на месец',
     paybackLine: 'Изплащане', ask: 'Моля, изгответе финансов анализ за моя случай.', where: 'Държава и място на работа: ',
@@ -52,7 +51,6 @@
     energyGrid: 'grid power ', energyDiesel: 'diesel ', saleLine: 'Selling price of DC power',
     serviceLine: function (v) { return 'Customer service: ' + v + ' EUR a day at 100% load (forecast)'; },
     stationPrice: 'Price of the station', byOffer: 'by offer', financing: 'Financing', own: 'own funds',
-    split: function (n, r) { return 'instalments on 50% over ' + n + ' months' + (r ? ', interest ' + r + '% a year' : ''); },
     lease: function (d, r, t) { return 'lease, ' + d + '% down, interest ' + r + '% a year, ' + t + ' months'; },
     perMonth: ' a month', grossLine: 'Gross profit', paymentLine: 'Monthly payment', leftLine: 'Left each month',
     paybackLine: 'Payback', ask: 'Please prepare a financial analysis for my case.', where: 'Country and place of operation: ',
@@ -99,7 +97,7 @@
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
-  // ?product=mobile|box, ?load=10…100 and ?fin=own|split|lease from the links on the product and Financing pages
+  // ?product=mobile|box, ?load=10…100 and ?fin=own|lease from the links on the product pages (an old ?fin=split keeps own funds)
   var params = new URLSearchParams(window.location.search);
   function pick(name, v) { var el = form.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (el) el.checked = true; }
   if (params.get('product')) pick('product', params.get('product'));
@@ -176,11 +174,7 @@
     var outlay = 0, payment = 0, n = 0, terms = true;
     if (priced) {
       if (fin === 'own') outlay = price;
-      else if (fin === 'split') {
-        n = parseInt(choice('split'), 10);
-        outlay = price / 2;
-        payment = annuity(price / 2, (value('splitRate') || 0) / 1200, n);
-      } else {
+      else {
         var down = value('down'), rate = value('rate'), term = value('term');
         if (down == null || rate == null || !term) terms = false;
         else {
@@ -352,7 +346,7 @@
     if (s.product === 'mobile' && s.mode === 'generator') lines.push(T.serviceLine(fmt(value('service') || 0)));
     lines.push(T.costs + ': ' + eur(s.costs) + T.perMonth,
       T.stationPrice + ': ' + (s.price ? eur(s.price) : T.byOffer),
-      T.financing + ': ' + (s.fin === 'own' ? T.own : s.fin === 'split' ? T.split(s.n, value('splitRate') ? fmt(value('splitRate'), 1) : '') :
+      T.financing + ': ' + (s.fin === 'own' ? T.own :
         T.lease(value('down') != null ? fmt(value('down'), 0) : '–', value('rate') != null ? fmt(value('rate'), 1) : '–', value('term') || '–')),
       T.grossLine + ': ' + eur(s.grossMonth) + T.perMonth);
     if (s.payment) lines.push(T.paymentLine + ': ' + eur(s.payment));

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profit calculator – ECOES Franchise</title>
-  <meta name="description" content="Calculate the gross profit, the lease or instalment payments and the payback of the ECOES MultiCharger Mobile and ECOES MultiCharger Box at different loads.">
+  <meta name="description" content="Calculate the gross profit, the lease payments and the payback of the ECOES MultiCharger Mobile and ECOES MultiCharger Box at different loads.">
   <link rel="canonical" href="https://franchise.ecoes.eu/calculator/">
   <link rel="alternate" hreflang="en" href="https://franchise.ecoes.eu/calculator/">
   <link rel="alternate" hreflang="bg" href="https://franchise.ecoes.eu/bg/calculator/">
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="ECOES Franchise">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Profit calculator – ECOES Franchise">
-  <meta property="og:description" content="Calculate the gross profit, the lease or instalment payments and the payback of the ECOES MultiCharger Mobile and ECOES MultiCharger Box at different loads.">
+  <meta property="og:description" content="Calculate the gross profit, the lease payments and the payback of the ECOES MultiCharger Mobile and ECOES MultiCharger Box at different loads.">
   <meta property="og:url" content="https://franchise.ecoes.eu/calculator/">
   <meta property="og:image" content="https://franchise.ecoes.eu/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,9 +24,9 @@
   <link rel="preload" href="../assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/wix-madefor-text-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/fonts.css?v=90f27b14">
-  <link rel="stylesheet" href="../assets/css/style.css?v=e655d3c0">
-  <link rel="stylesheet" href="../assets/css/eco.css?v=48c99268">
-  <script src="../assets/js/calc.js?v=9340c064" defer></script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=51bf222f">
+  <link rel="stylesheet" href="../assets/css/eco.css?v=2a44d485">
+  <script src="../assets/js/calc.js?v=fd1dac15" defer></script>
   <script src="../assets/js/main.js?v=61052942" defer></script>
 </head>
 <body>
@@ -53,7 +53,6 @@
           </ul>
         </li>
         <li><a href="../financing/">Financing</a></li>
-        <li><a href="../investors/">For investors</a></li>
         <li><a href="../defense/" translate="no">Defense</a></li>
         <li><a href="../contact-us/">Contact us</a></li>
       </ul>
@@ -87,7 +86,6 @@
         </ul>
       </li>
       <li><a href="../financing/">Financing</a></li>
-      <li><a href="../investors/">For investors</a></li>
       <li><a href="../defense/" translate="no">Defense</a></li>
       <li><a href="../contact-us/">Contact us</a></li>
     </ul>
@@ -156,23 +154,12 @@
             </div>
             <fieldset class="calc-field calc-fin">
               <legend>Financing</legend>
-              <div class="seg seg--3"><label><input type="radio" name="fin" value="own" checked><span>Own funds</span></label><label><input type="radio" name="fin" value="split"><span>Instalments</span></label><label><input type="radio" name="fin" value="lease"><span>Leasing</span></label></div>
+              <div class="seg"><label><input type="radio" name="fin" value="own" checked><span>Own funds</span></label><label><input type="radio" name="fin" value="lease"><span>Leasing</span></label></div>
               <div class="calc-row">
                 <label for="c-price">Price of the station</label>
                 <div class="calc-num"><input type="text" inputmode="decimal" autocomplete="off" id="c-price" name="price" data-kind="money" value="" placeholder="e.g. 100,000"><span>EUR</span></div>
-                <p class="calc-hint" data-when="box">About 100,000 EUR, as on the investors page.</p>
+                <p class="calc-hint" data-when="box">About 100,000 EUR, as on the Financing page.</p>
                 <p class="calc-hint" data-when="mobile">The <span translate="no">MultiCharger Mobile</span> is priced by offer – enter its price to see the payments and the payback.</p>
-              </div>
-              <div class="calc-rows" data-when="split" hidden>
-                <fieldset class="calc-field calc-field--sub">
-                  <legend>Instalment period</legend>
-                  <div class="seg seg--3 seg--short"><label><input type="radio" name="split" value="12" checked><span>12 months</span></label><label><input type="radio" name="split" value="18"><span>18 months</span></label><label><input type="radio" name="split" value="24"><span>24 months</span></label></div>
-                </fieldset>
-                <div class="calc-row">
-                  <label for="c-splitRate">Interest on the instalments<small>if any, % a year</small></label>
-                  <div class="calc-num"><input type="text" inputmode="decimal" autocomplete="off" id="c-splitRate" name="splitRate" data-kind="dec" value="" placeholder="0"><span>%</span></div>
-                </div>
-                <p class="calc-hint">50% of the price is paid at the start, the other 50% in equal monthly instalments – with no bank or leasing approval (Financing page).</p>
               </div>
               <div class="calc-rows" data-when="lease" hidden>
                 <div class="calc-row"><label for="c-down">Down payment</label><div class="calc-num"><input type="text" inputmode="decimal" autocomplete="off" id="c-down" name="down" data-kind="dec" value="" placeholder="e.g. 20"><span>%</span></div></div>
@@ -274,7 +261,6 @@
           <li><a href="../compare/"><span translate="no">Mobile </span>or<span translate="no"> Box</span>?</a></li>
           <li><a href="../calculator/">Profit calculator</a></li>
           <li><a href="../financing/">Financing</a></li>
-          <li><a href="../investors/">For investors</a></li>
           <li><a href="../defense/" translate="no">Defense</a></li>
           <li><a href="../contact-us/">Contact us</a></li>
           <li><a href="../privacy/">Privacy policy</a></li>
