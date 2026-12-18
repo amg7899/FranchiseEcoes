@@ -217,12 +217,11 @@ def texts(lang):
     t['lead'] = txt(fin.select_one('.closing .lead')); t['statement'] = txt(fin.select_one('.closing .statement'))
     fr = txt(load(p + 'franchise/index.html').find('main'))
     m = re.search(r'(Всички плащания|All payments)[^.]*\.', fr); t['pay'] = m.group(0) if m else ''
-    lis = [txt(li) for li in home.select('#pre-order li')]
+    lis = [txt(li) for li in home.select('.notices li')]
     sales = next(x for x in lis if x.startswith(('Продажбите на', 'Sales of the')))
-    sales = re.match(r'^(.*?(?:сертификация|certification process)\.)', sales).group(1)
     orders = next(x for x in lis if x.startswith(('Поръчките за доставка', 'Orders for delivery')))
     t['ann'] = [sales, orders]
-    t['preorder'] = 'Предварителна заявка' if lang == 'bg' else 'Pre-order'
+    t['offer'] = 'Вземете оферта' if lang == 'bg' else 'Get an offer'   # the site's button; the QR opens the contact form
     foot = load(p + 'contact-us/index.html').select_one('footer')
     t['foot'] = txt(foot)
     # page 4: our short text (INV) and the labels of the document's battery picture, as in Financing #investors
@@ -250,7 +249,7 @@ def page(lang, t, img):
         top = 60000
         return ('<div class="chart"><ol class="bars">' + ''.join(f'<li style="--f:{v / top:.4f}"><b>{num(v, lang)}</b></li>' for v in vals)
                 + '</ol><ol class="axis">' + ''.join(f'<li>{l}%</li>' for l in loads) + '</ol></div>')
-    qr = segno.make(SITE + ('bg/' if L else '') + '#pre-order', error='m')
+    qr = segno.make(SITE + ('bg/' if L else '') + 'contact-us/?topic=franchise#contact-form', error='m')
     qr_svg = qr.svg_inline(dark='#062925', light='#ffffff', border=4, omitsize=True)
     f = FIN[lang]
     qc = segno.make(SITE + ('bg/' if L else '') + 'calculator/', error='m')
@@ -337,7 +336,7 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 .closing .lead {{ font-size: 10.5pt; color: var(--text); margin-bottom: 1.2mm; }}
 .closing .statement {{ font-family: "Unbounded"; font-weight: 500; font-size: 11pt; line-height: 1.3; color: var(--pine); }}
 .cta {{ display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: end; border-top: .3mm solid var(--line); padding-top: 3.5mm; }}
-.cta .ann p {{ font-size: 9.3pt; line-height: 1.36; }}
+.cta .ann p {{ font-size: 9.3pt; line-height: 1.36; text-wrap: pretty; }}
 .cta .ann p + p {{ margin-top: 1.4mm; font-weight: 700; color: var(--pine); }}
 .cta .contacts {{ margin-top: 2.2mm; display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: 9.3pt; }}
 .cta .contacts span b {{ font-weight: 600; color: var(--ink); }}
@@ -438,7 +437,7 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
     <div class="ann"><p>{esc(t['ann'][0])}</p><p>{esc(t['ann'][1])}</p>
       <div class="contacts"><span><b>sales@ecoes.eu</b></span><span><b>ecoes@ecoes.eu</b></span>
         <span>{cities[0]}: {phones[0][0]} <b>{phones[0][1]}</b></span><span>{cities[1]}: {phones[1][0]} <b>{phones[1][1]}</b></span></div></div>
-    <div class="qr">{qr_svg}<p>{esc(t['preorder'])}<small>franchise.ecoes.eu</small></p></div>
+    <div class="qr">{qr_svg}<p>{esc(t['offer'])}<small>franchise.ecoes.eu</small></p></div>
   </div>
 </section>
 <section class="page page--fin">

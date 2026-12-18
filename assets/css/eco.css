@@ -63,6 +63,12 @@ body::before {
    "франчайзополучателят?") still fit their line instead of breaking inside the word */
 .section-title:not(.section-title--sub) { font-size: clamp(min(28px, 7.6vw), 3.1vw, 46px); }
 .section-title--sub { font-size: clamp(min(22px, 6.2vw), 2.1vw, 32px); }
+/* two Bulgarian words wider than their column at the full title size, so they broke inside the word (2026-12-18):
+   "сертификационни" (11.5 em) in the five pillars' title from about 1300px, "поверителност" (9.1 em) in the privacy
+   title on phones and from 1000px. The title follows its column (container units) and the words stay whole. */
+:lang(bg) .cert .split-intro, :lang(bg) .page-hero--privacy .about-head-text { container-type: inline-size; }
+:lang(bg) .cert .split-intro .section-title { font-size: min(clamp(min(28px, 7.6vw), 3.1vw, 46px), 8.3cqi); }
+:lang(bg) .page-hero--privacy .page-title { font-size: min(clamp(40px, 6vw, 92px), 10.5cqi); }
 .split--financing .section-title--sub { font-size: clamp(min(20px, 5.6vw), 1.75vw, 26px); font-weight: 450; }   /* Financing: the client's long opening sentence */
 .lead-pane .hero-kind { font-size: clamp(min(30px, 6.9vw), 3.4vw, 54px); }
 .read-pane h3 { font-size: clamp(min(19px, 5vw), 1.55vw, 23px); }
@@ -70,7 +76,7 @@ body::before {
 
 /* the smallest labels a little stronger (client, 2026-11-05: "more visible and bright") */
 .chip dt, .chart-bars i, .vcol i, .vaxis, .doc-detail, .readout-rows dt, .profit-table thead th, .profit-table caption,
-.meter legend, .lightbox-count, .shot figcaption, .chart-pane figcaption, .road-scene figcaption, .form-note, .note { font-weight: 500; }
+.meter legend, .lightbox-count, .shot figcaption, .chart-pane figcaption, .road-scene figcaption, .note { font-weight: 500; }
 
 /* ---------- glass: white frost on the light ---------- */
 .glass {

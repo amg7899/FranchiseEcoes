@@ -1,4 +1,4 @@
-// Forms (pre-order, dealer application, offer request on Contact us). Required fields are checked next to
+// Forms (dealer application, offer request on Contact us). Required fields are checked next to
 // them; the form is sent by e-mail through FormSubmit (to sales@ecoes.eu, copy to
 // ecoes@ecoes.eu, client 2026-11-09). Without JavaScript the form still posts to FormSubmit, which then returns
 // here with ?sent=1. If sending fails, the message says why (e.g. the form still waits for
@@ -35,8 +35,7 @@
   // sent counts as a goal of its kind. The goals carry these names in Plausible (Site settings → Goals → custom
   // events). Without the statistics script on the page this does nothing.
   function goal(form, chosen) {
-    var name = form.classList.contains('preorder-form') ? 'Pre-order'
-      : form.classList.contains('dealer-form') ? 'Dealer application'
+    var name = form.classList.contains('dealer-form') ? 'Dealer application'
       : chosen && chosen.getAttribute('data-topic') === 'presentation' ? 'Presentation request'
       : chosen && chosen.getAttribute('data-topic') === 'finance' ? 'Financial analysis request' : 'Contact form';
     if (typeof window.plausible === 'function') window.plausible(name);
