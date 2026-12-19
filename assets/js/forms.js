@@ -51,9 +51,10 @@
     var topic = form.querySelector('select[data-topics]');
     var message = form.querySelector('textarea[name="message"]');
 
-    // the subject of the contact form follows ?topic= (franchise, multicharger, multicharger-box, finance,
-    // presentation, other)
+    // the subject of the contact form follows ?topic= (franchise, multicharger, finance, presentation, other;
+    // an old ?topic=multicharger-box, from the time of two products, opens ECOES MultiCharger)
     var wanted = params.get('topic'), calc = params.get('calc');
+    if (wanted === 'multicharger-box') wanted = 'multicharger';
     if (topic && wanted) {
       for (var i = 0; i < topic.options.length; i++) {
         var o = topic.options[i];

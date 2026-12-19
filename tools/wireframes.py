@@ -5,7 +5,8 @@
                                        wireframe (cabinet projection, so the side with the two
                                        DC chargers keeps its true shape); drawn mirrored, the
                                        drawbar to the left as in the photos, the two hatches in
-                                       the half next to it (the generator is in the other half)
+                                       the half next to it (the generator is in the other half),
+                                       one cable in the left hatch, two in the right one
   assets/img/v2/wire-globe.svg         the globe of the ECOES JV logo, with London and Sofia
   assets/img/v2/wire-globe-network.svg the same globe as a built network: cities in the markets of the
                                        visualisation, linked; the network grows from Sofia when it loads
@@ -91,15 +92,17 @@ def multicharger():
     for x in [0.8, 1.6, 2.4]:
         back.append(poly([(x, y1, 0), (x, y1, D)]))
     # two hatches with their DC chargers and ring lights, in the half next to the drawbar (the generator
-    # is in the other half; client, 2026-12-08), each charger with two cables
+    # is in the other half; client, 2026-12-08); three cables (client, 2026-12-18): the hatch next to the
+    # drawbar (cx 2.73, left in the mirrored drawing) one 120 kW cable, the other hatch two 60 kW cables
     for i, cx in enumerate([1.97, 2.73]):
         hw, hy0, hy1 = 0.30, 1.10, 1.80
         detail.append(poly([(cx - hw, hy0, 0), (cx + hw, hy0, 0), (cx + hw, hy1, 0), (cx - hw, hy1, 0)], True))
         detail.append(poly([(cx - hw + .04, hy0 + .04, 0.06), (cx + hw - .04, hy0 + .04, 0.06), (cx + hw - .04, hy1 - .04, 0.06), (cx - hw + .04, hy1 - .04, 0.06)], True))
         detail.append(poly([(cx - .15, 1.22, 0.06), (cx + .15, 1.22, 0.06), (cx + .15, 1.68, 0.06), (cx - .15, 1.68, 0.06)], True))
         detail.append(circle_xy(cx, 1.50, 0.06, 0.055, 32))
-        # each cable hangs in a loop from the charger to its holster beside it, one to each side
-        for s in (1, -1):
+        # each cable hangs in a loop from the charger to its holster beside it, one to each side; the single
+        # cable to the holster on the right of the drawing (s = -1: the canvas is mirrored)
+        for s in ((1, -1) if i == 0 else (-1,)):
             a = P(cx + s * .05, 1.22, 0.06); b = P(cx + s * .2, 1.16, 0.02)
             c1 = P(cx + s * .01, 0.90, 0.0); c2 = P(cx + s * .28, 0.90, 0.0)
             detail.append(f'M{fmt(a[0])} {fmt(a[1])} C{fmt(c1[0])} {fmt(c1[1])} {fmt(c2[0])} {fmt(c2[1])} {fmt(b[0])} {fmt(b[1])}')

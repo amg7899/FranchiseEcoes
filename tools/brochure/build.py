@@ -57,11 +57,12 @@ def images():
     hero = Image.open(os.path.join(ROOT, 'assets/img/home/hero-bluehour-1672.jpg')).convert('RGB')
     hero = hero.resize((1240, round(hero.height * 1240 / hero.width)), Image.LANCZOS)
     hero.save(os.path.join(HERE, 'img/hero.jpg'), quality=80, optimize=True, progressive=True); out['hero'] = 'img/hero.jpg'
-    mc = Image.open(os.path.join(ROOT, 'assets/img/v2/cut-multicharger-1100.webp')).convert('RGBA')
-    bg = Image.new('RGBA', mc.size, (255, 255, 255, 255)); bg.alpha_composite(mc)
-    bg = bg.convert('RGB').resize((780, round(mc.height * 780 / mc.width)), Image.LANCZOS)
-    bg.save(os.path.join(HERE, 'img/mobile.jpg'), quality=82, optimize=True); out['mobile'] = 'img/mobile.jpg'
-    # the client's visualisation of the Box at a restaurant, gas station, hotel and supermarket (2026-11-16), on white
+    # the ECOES Franchise card: the 40 ft container with two MultiCharger units, as on Home (on white: no transparency in the PDF)
+    fc = Image.open(os.path.join(ROOT, 'assets/img/v2/cut-container-1100.webp')).convert('RGBA')
+    bg = Image.new('RGBA', fc.size, (255, 255, 255, 255)); bg.alpha_composite(fc)
+    bg = bg.convert('RGB').resize((780, round(fc.height * 780 / fc.width)), Image.LANCZOS)
+    bg.save(os.path.join(HERE, 'img/franchise.jpg'), quality=82, optimize=True); out['franchise'] = 'img/franchise.jpg'
+    # the ECOES MultiCharger card: the client's visualisation of it at a restaurant, gas station, hotel and supermarket (2026-11-16), on white
     box = Image.open(os.path.join(ROOT, 'assets/img/box/stationary2-1600.webp')).convert('RGB')
     box = box.resize((1100, round(box.height * 1100 / box.width)), Image.LANCZOS)
     box.save(os.path.join(HERE, 'img/box.jpg'), quality=88, optimize=True); out['box'] = 'img/box.jpg'
@@ -92,58 +93,57 @@ AUDIENCE = {
 
 # Page 2's headline figures (client, 2026-11-24, after a review in another chat: "25% instead of 50% in front, the
 # figures as forecasts"): gross profit a month at 25 % load from the product tables; the payback doubles the client's
-# "about 5 months" at 50 % (half the profit, twice the time).
+# "about 5 months" at 50 % (half the profit, twice the time). One product since 2026-12-18 (client: only the ECOES
+# MultiCharger, the Box; the Mobile version and its customer services dropped), so one column: figures beside the chart.
 P2 = {
-    'bg': dict(mob='Прогнозна брутна печалба на месец на един ECOES MultiCharger Mobile при 25% натовареност.',
-               box='Прогнозна брутна печалба на месец на един ECOES MultiCharger Box при 25% натовареност.',
+    'bg': dict(mc='Прогнозна брутна печалба на месец на един ECOES MultiCharger при 25% натовареност.',
                pay='Прогнозно изплащане: около 10 месеца'),
-    'en': dict(mob='Forecast gross profit a month of one ECOES MultiCharger Mobile at 25% load.',
-               box='Forecast gross profit a month of one ECOES MultiCharger Box at 25% load.',
+    'en': dict(mc='Forecast gross profit a month of one ECOES MultiCharger at 25% load.',
                pay='Forecast payback: about 10 months'),
 }
 
 # Page 3 "For investors" (client, 2026-11-23: start with "За инвеститори"; "don't copy my document word for word, shorten it
 # to the strongest arguments and make it readable"): our short version of the client's document "Battery Mobile Charging
-# Station vs. ECOES MultiCharger Box" (its figures unchanged; the full text is on the Investors page). Rows of the table:
-# (label, under the label, battery, battery note, Box, Box note).
+# Station vs. ECOES MultiCharger Box" (its figures unchanged; the full text is in Financing #investors). Rows of the table:
+# (label, under the label, battery, battery note, Box, Box note). Since 2026-12-18 the product is the ECOES MultiCharger.
 INV = {
     'bg': dict(
         kicker='За инвеститори',
-        title='Мобилна зарядна станция с батерии срещу ECOES MultiCharger Box',
+        title='Мобилна зарядна станция с батерии срещу ECOES MultiCharger',
         sub='Икономическата реалност в цифри',
         hook='„Предлагате ли мобилни зарядни станции с батерии?“ Отговорът ни е <b>„НЕ“</b>. Станциите само с батерии изглеждат '
-             'добре на хартия, но в реални условия носят <b>загуби от първия ден</b>. ECOES MultiCharger Box носи <b>печалба от първия ден</b>.',
-        cols=('Мобилна станция с батерии', 'ECOES MultiCharger Box'),
+             'добре на хартия, но в реални условия носят <b>загуби от първия ден</b>. ECOES MultiCharger носи <b>печалба от първия ден</b>.',
+        cols=('Мобилна станция с батерии', 'ECOES MultiCharger'),
         rows=[('Начална инвестиция', '', '≈ 1.200.000 EUR', '', '≈ 100.000 EUR', '12 пъти по-малко'),
               ('Разходи за курсове', 'за година', '≈ 200.000 EUR', 'дизел за влекача, шофьори, гуми, застраховки', '0 EUR', 'без курсове и шофьори'),
               ('Всеки ден', '', '400 км с 30-тонни контейнери', '2 контейнера по 2.000 kWh до подстанцията в града и обратно', 'Работи на място', 'без контейнери по магистралата'),
               ('Електрическа мрежа', '', 'Нужна е мощна мрежа', 'присъединяване 1000 kVA за зареждането', '100% независим от мрежата', 'гориво за 5 минути, работи 24/7')],
         same='Една и съща сума – 1.200.000 EUR',
         bat=('1 мобилна станция с батерии', 'над 1.200.000 EUR'),
-        box=('12 броя ECOES MultiCharger Box', '12 × 100.000 EUR'),
+        box=('12 броя ECOES MultiCharger', '12 × 100.000 EUR'),
         profit='Прогнозна брутна печалба при 50% натовареност',
         bat_profit=('≈ 16.500 EUR', 'на месец', '≈ 200.000 EUR годишно'),
         box_profit=('≈ 311.040 EUR', 'на месец', '≈ 3.732.480 EUR годишно'),
-        pay='С 12 броя ECOES MultiCharger Box прогнозното изплащане е около 5–6 месеца.',
+        pay='С 12 броя ECOES MultiCharger прогнозното изплащане е около 5–6 месеца.',
         statement='При по-висока натовареност брутната печалба расте пропорционално!'),
     'en': dict(
         kicker='For investors',
-        title='Battery mobile charging station vs. ECOES MultiCharger Box',
+        title='Battery mobile charging station vs. ECOES MultiCharger',
         sub='The economic reality in numbers',
         hook='“Do you offer battery-powered mobile charging stations?” Our answer is <b>“NO”</b>. Battery-only stations look good '
-             'on paper, but in real conditions they <b>lose money from day one</b>. The ECOES MultiCharger Box <b>makes a profit from day one</b>.',
-        cols=('Battery mobile station', 'ECOES MultiCharger Box'),
+             'on paper, but in real conditions they <b>lose money from day one</b>. The ECOES MultiCharger <b>makes a profit from day one</b>.',
+        cols=('Battery mobile station', 'ECOES MultiCharger'),
         rows=[('Initial investment', '', '≈ €1,200,000', '', '≈ €100,000', '12 times less'),
               ('Hauling costs', 'per year', '≈ €200,000', 'tractor diesel, drivers, tires, insurance', '€0', 'no trips, no drivers'),
               ('Every day', '', '400 km with 30-ton containers', '2 containers of 2,000 kWh to the city substation and back', 'Works on site', 'no containers on the highway'),
               ('Power grid', '', 'Needs a strong grid', 'a 1000 kVA connection for recharging', '100% off-grid', 'refuel in 5 minutes, runs 24/7')],
         same='The same amount – €1,200,000',
         bat=('1 battery mobile station', 'over €1,200,000'),
-        box=('12 × ECOES MultiCharger Box', '12 × €100,000'),
+        box=('12 × ECOES MultiCharger', '12 × €100,000'),
         profit='Forecast gross profit at 50% utilization',
         bat_profit=('≈ €16,500', 'a month', '≈ €200,000 a year'),
         box_profit=('≈ €311,040', 'a month', '≈ €3,732,480 a year'),
-        pay='With 12 ECOES MultiCharger Box units, the forecast payback is about 5–6 months.',
+        pay='With 12 ECOES MultiCharger units, the forecast payback is about 5–6 months.',
         statement='At a higher utilization rate, gross profit increases proportionally!'),
 }
 
@@ -196,8 +196,8 @@ def texts(lang):
     t['intro'] = intro
     t['punch'] = txt(home.select_one('.intro .punchline'))
     cards = home.select('.offer-card')
-    t['mobile'] = (txt(cards[1].select_one('h3')), txt(cards[1].select_one('p')))
-    t['box'] = (txt(cards[2].select_one('h3')), txt(cards[2].select_one('p')))
+    t['franchise'] = (txt(cards[0].select_one('h3')), txt(cards[0].select_one('p')))
+    t['mc'] = (txt(cards[1].select_one('h3')), txt(cards[1].select_one('p')))
     t['figs'] = [(txt(c.select_one('dd')), txt(c.select_one('dt'))) for c in home.select('.figures-band--home .chip')]
     why = home.select('.why .tiles > *')
     def pane(i):
@@ -205,11 +205,10 @@ def texts(lang):
         return (txt(h), ' '.join(txt(x) for x in ps))
     t['why'] = [pane(i) for i in range(len(why))]
     t['profit_title'] = txt(home.select_one('#profit .section-title, #profit h2'))
-    rows = home.select('#profit table tbody tr') or load(p + 'multicharger/index.html').select('#gross-profit table tbody tr')
-    t['mob_month'] = [round((float(r['data-dc']) + float(r['data-service'])) * 30) for r in rows]
-    box = load(p + 'multicharger-box/index.html')
-    t['box_month'] = [round((float(r['data-dc']) + float(r['data-service'])) * 30) for r in box.select('#gross-profit table tbody tr')]
-    t['box_auto'] = txt(box.select('#what .prose b')[-1])
+    mc = load(p + 'multicharger/index.html')
+    rows = home.select('#profit table tbody tr') or mc.select('#gross-profit table tbody tr')
+    t['month'] = [round((float(r['data-dc']) + float(r['data-service'])) * 30) for r in rows]
+    t['auto'] = txt(mc.select('#what .prose b')[-1])
     fin = load(p + 'financing/index.html')
     t['fin_title'] = txt(fin.select_one('#page-title'))
     t['fin'] = [txt(h) for h in fin.select('.pillars h3')]
@@ -237,13 +236,12 @@ def page(lang, t, img):
     v = INV[lang]
     why = {h: d for h, d in t['why'] if h}
     pick_bg = ['Там, където няма зарядни станции', 'Готов сертифициран актив вместо години разработка', 'Мобилен, стационарен или смесен режим',
-               'Около 20% допълнителни приходи', 'Резервно захранване и стационарна зарядна станция', 'Хардуер, софтуер и дистанционна поддръжка']
+               'Без нужда от електрическа мрежа', 'Резервно захранване и стационарна зарядна станция', 'Хардуер, софтуер и дистанционна поддръжка']
     pick_en = ['Where there are no charging stations', 'A ready certified asset instead of years of development', 'Mobile, stationary or mixed mode',
-               'About 20% additional revenue', 'Backup power and a stationary charging station', 'Hardware, software and remote support']
+               'Independent of the power grid', 'Backup power and a stationary charging station', 'Hardware, software and remote support']
     reasons = [(h, why[h]) for h in (pick_bg if L else pick_en)]
     q = P2[lang]
-    mob_sentence = nb(q['mob'].format(v=num(t['mob_month'][1], lang)))
-    box_sent = nb(q['box'].format(v=num(t['box_month'][1], lang)))
+    mc_sentence = nb(q['mc'])
     loads = [10, 25, 50, 75, 100]
     def bars(vals):
         top = 60000
@@ -311,6 +309,10 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 .profit h2 {{ font-family: "Unbounded"; font-weight: 500; font-size: 13pt; line-height: 1.2; color: #ffffff; margin-bottom: 3.5mm; }}
 .pcols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }}
 .pcol {{ display: flex; flex-direction: column; }}
+.pcols--one {{ grid-template-columns: 1fr 1.2fr; gap: 10mm; align-items: end; }}
+.pcols--one .chart {{ padding-top: 0; }}
+.pcols--one .bars {{ height: 24mm; }}
+.pcols--one .bars li {{ height: calc(var(--f) * 19mm); }}
 .pcol .name {{ font-family: "Unbounded"; font-weight: 500; font-size: 9.5pt; color: var(--mint); margin-bottom: 2mm; }}
 .pcol .big {{ font-family: "Unbounded"; font-weight: 300; font-size: 26pt; line-height: 1; color: #ffffff; letter-spacing: -.01em; }}
 .pcol .big small {{ font-size: 12pt; font-weight: 400; color: #dceae4; margin-left: 1.5mm; letter-spacing: 0; }}
@@ -414,19 +416,18 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
   <figure class="hero"><img src="{img['hero']}" alt=""></figure>
   <p class="intro">{esc(t['intro'])}</p>
   <div class="products">
-    <article class="prod"><div class="pic"><img src="{img['mobile']}" alt=""></div><h2>{esc(t['mobile'][0])}</h2><p>{esc(t['mobile'][1])}</p></article>
-    <article class="prod"><div class="pic"><img src="{img['box']}" alt=""></div><h2>{esc(t['box'][0])}</h2><p>{esc(t['box'][1])}</p><p class="auto">{esc(t['box_auto'])}</p></article>
+    <article class="prod"><div class="pic"><img src="{img['franchise']}" alt=""></div><h2>{esc(t['franchise'][0])}</h2><p>{esc(t['franchise'][1])}</p></article>
+    <article class="prod"><div class="pic"><img src="{img['box']}" alt=""></div><h2>{esc(t['mc'][0])}</h2><p>{esc(t['mc'][1])}</p><p class="auto">{esc(t['auto'])}</p></article>
   </div>
   <dl class="figs">{''.join(f'<div><dd>{esc(a)}</dd><dt>{esc(b)}</dt></div>' for a, b in t['figs'])}</dl>
 </section>
 <section class="page page--2">
   <div class="profit">
     <h2>{esc(t['punch'])}</h2>
-    <div class="pcols">
-      <div class="pcol"><p class="name">ECOES MultiCharger Mobile</p><p class="big">{num(t['mob_month'][1], lang)}<small>EUR</small></p>
-        <p class="cap">{esc(mob_sentence)}</p><p class="pay">{esc(q['pay'])}</p>{bars(t['mob_month'])}</div>
-      <div class="pcol"><p class="name">ECOES MultiCharger Box</p><p class="big">{num(t['box_month'][1], lang)}<small>EUR</small></p>
-        <p class="cap">{esc(box_sent)}</p><p class="pay">{esc(q['pay'])}</p>{bars(t['box_month'])}</div>
+    <div class="pcols pcols--one">
+      <div class="pcol"><p class="name">ECOES MultiCharger</p><p class="big">{num(t['month'][1], lang)}<small>EUR</small></p>
+        <p class="cap">{esc(mc_sentence)}</p><p class="pay">{esc(q['pay'])}</p></div>
+      {bars(t['month'])}
     </div>
     <p class="paynote">{esc(t['pay'])}</p>
   </div>
@@ -453,7 +454,7 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 </section>
 <section class="page page--inv">
   <div class="top"><img src="{A}assets/img/logo.svg" alt="ECOES JV"><span class="url">franchise.ecoes.eu/{'bg/' if L else ''}financing/</span></div>
-  <div class="inv-head"><h2 class="inv-kicker">{esc(v['kicker'])}</h2><p class="inv-title">{nb(esc(v['title'])).replace('ECOES MultiCharger Box', '<span class="nw">ECOES MultiCharger Box</span>')}<small>{esc(v['sub'])}</small></p></div>
+  <div class="inv-head"><h2 class="inv-kicker">{esc(v['kicker'])}</h2><p class="inv-title">{nb(esc(v['title'])).replace('ECOES MultiCharger', '<span class="nw">ECOES MultiCharger</span>')}<small>{esc(v['sub'])}</small></p></div>
   <p class="inv-hook">{nb(v['hook'])}</p>
   <table class="inv-table"><colgroup><col class="m"><col class="b"><col></colgroup>
     <thead><tr><th></th><th>{esc(v['cols'][0])}</th><th class="ours">{esc(v['cols'][1])}</th></tr></thead>
@@ -463,7 +464,7 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
     <div class="inv-card inv-card--bat"><h3>{nb(esc(v['bat'][0]))}</h3><p class="cost">{nb(esc(v['bat'][1]))}</p>
       <div class="inv-fig"><figure class="g"><figcaption>{cap(t['inv_fig']['bat-grid'])}</figcaption><img src="{img['bat_pylons']}" alt=""></figure><figure class="t"><figcaption>{cap(t['inv_fig']['bat-trucks'])}</figcaption><img src="{img['bat_trucks']}" alt=""></figure><figure class="f"><figcaption>{cap(t['inv_fig']['bat-trafo'])}</figcaption><img src="{img['bat_trafo']}" alt=""></figure></div>
       <p class="plab">{nb(esc(v['profit']))}</p><p class="month">{nb(esc(v['bat_profit'][0]))}<small>{esc(v['bat_profit'][1])}</small></p><p class="year">{nb(esc(v['bat_profit'][2]))}</p></div>
-    <div class="inv-card inv-card--ours"><h3>{nb(esc(v['box'][0])).replace('ECOES MultiCharger Box', '<span class="nw">ECOES MultiCharger Box</span>')}</h3><p class="cost">{nb(esc(v['box'][1]))}</p>
+    <div class="inv-card inv-card--ours"><h3>{nb(esc(v['box'][0])).replace('ECOES MultiCharger', '<span class="nw">ECOES MultiCharger</span>')}</h3><p class="cost">{nb(esc(v['box'][1]))}</p>
       <div class="inv-grid" role="img" aria-label="{esc(t['inv_grid'])}">{f'<img src="{img["trailer"]}" alt="">' * 12}</div>
       <p class="plab">{nb(esc(v['profit']))}</p><p class="month">{nb(esc(v['box_profit'][0]))}<small>{esc(v['box_profit'][1])}</small></p><p class="year">{nb(esc(v['box_profit'][2]))}</p></div>
   </div>

@@ -219,7 +219,7 @@ p { margin: 0 0 1em; }
   .brand img { height: 50px; }
 }
 .main-nav { display: none; flex: 1 1 auto; min-width: 0; }
-.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 0 clamp(20px, 6.25vw - 55px, 32px); }   /* 7 links since Investors went into Financing (2026-12-16): both languages from 1200px, the gaps of 2026-11-12 back (8 links 2026-11-23 to 12-16: clamp(17px, 6.25vw - 60px, 32px), EN from 1220px, BG from 1380px) */   /* since the Products dropdown (2026-11-12) the labels need about 545px (EN) / 570px (BG), so the gaps grow: 20px at 1200, 25px at 1280, 32px from 1400 (client, 2026-11-09: the labels further apart) */
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 0 clamp(16px, 6.25vw - 59px, 32px); }   /* 2026-12-18: "ECOES MultiCharger" in the row and Financing as a dropdown (the row grew by about 60px), so the gaps 4px smaller (16px at 1200, 21px at 1280, 32px from 1464): EN from 1200px, BG from 1270px (with the old gaps EN from 1210px, BG from 1310px; BG at 1200 would need gaps of 11px) */   /* 7 links since Investors went into Financing (2026-12-16): both languages from 1200px, the gaps of 2026-11-12 back (8 links 2026-11-23 to 12-16: clamp(17px, 6.25vw - 60px, 32px), EN from 1220px, BG from 1380px) */   /* since the Products dropdown (2026-11-12) the labels need about 545px (EN) / 570px (BG), so the gaps grow: 20px at 1200, 25px at 1280, 32px from 1400 (client, 2026-11-09: the labels further apart) */
 .main-nav a {
   position: relative; display: block; padding: 14px 0;
   font-size: 16px; font-weight: 500; letter-spacing: 0;
@@ -450,9 +450,6 @@ img[src$="wire-multicharger.svg"] { --glow: url(../img/v2/wire-multicharger-glow
 .offer-grid { display: grid; gap: 56px 24px; grid-template-columns: minmax(0, 1fr); margin-top: clamp(24px, 3vw, 40px); }
 @media (min-width: 760px) {
   .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1100px) {
-  .offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 /* the product stands behind the pane: sharp above it, frosted where the glass covers it */
 .offer-card { position: relative; padding-top: 170px; display: flex; flex-direction: column; }

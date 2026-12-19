@@ -1,12 +1,12 @@
 // Profit calculator (2026-11-27, after an outside review of the site asked for "individual financial modelling").
-// The model is the product pages' own (section V. of ECOES MultiCharger Mobile, "Брутна печалба" of the Box):
+// The model is the ECOES MultiCharger page's own (Financial profitability, the gross profit table):
 // 120 kW for 24 hours at the chosen load; a kWh costs 0,3 L × the diesel price from the generator, or the grid
-// price in stationary mode; it sells at the selling price (1,20 / 0,90 EUR/kWh); the MultiCharger Mobile in mobile
-// mode adds the forecast customer-service income (200 EUR a day at 100% load, in proportion: 20 EUR at 10%);
-// a month is 30 days and a year 12 months, as in the tables. On top come the visitor's own other costs and the
-// financing: own funds or a lease on the lessor's terms (the 50% instalments of the Financing page until the client
-// withdrew them, 2026-12-16). Out come the gross profit, the payment, what is left each month, the payback, the payment cover, the
-// cumulative cash flow (drawn to the real pixel width, so its labels stay 14px) and one month as a statement.
+// price in stationary mode; it sells at the selling price (1,20 / 0,90 EUR/kWh); a month is 30 days and a year
+// 12 months, as in the table. (Until 2026-12-18 there were two products and the MultiCharger Mobile added a
+// forecast customer-service income; the client dropped the Mobile.) On top come the visitor's own other costs and
+// the financing: own funds or a lease on the lessor's terms (the 50% instalments of the Financing page until the
+// client withdrew them, 2026-12-16). Out come the gross profit, the payment, what is left each month, the payback,
+// the payment cover, the cumulative cash flow (drawn to the real pixel width, so its labels stay 14px) and one month as a statement.
 // The scenario goes to the contact form as a ready message (?topic=finance&calc=…).
 (function () {
   var root = document.querySelector('[data-calc]');
@@ -15,14 +15,14 @@
   var BG = root.getAttribute('data-lang') === 'bg';
   var TH = BG ? '.' : ',', DEC = BG ? ',' : '.';
   var KW = 120, HOURS = 24, DAYS = 30, MONTHS = 12;
-  var PRICE = { box: 100000, mobile: null };          // the Box as on the Investors page; the Mobile by offer
+  var PRICE = 100000;                                 // as on the Financing page (#investors)
   var SALE = { generator: 1.2, grid: 0.9 };
   var T = BG ? {
     month1: 'месец', months: 'месеца', mo: 'мес.', none: 'няма', enterPrice: 'въведете цена',
     enterTerms: 'въведете условията', never: 'не се изплаща при тези условия', firstMonth: 'от първия месец',
     cover: function (v) { return 'покритие ' + v + ' пъти'; }, hours: function (h, kwh) { return 'Около ' + h + ' ' + (h === '1' ? 'час' : 'часа') + ' зареждане на ден при 120 kW (' + kwh + ' kWh).'; },
     paid: 'изплатено след около ', kwhCharged: 'Заредена енергия', revenue: 'Приходи от зареждане', diesel: 'Дизел',
-    gridPower: 'Ток от мрежата', service: 'Обслужване на клиенти', forecast: 'прогноза', gross: 'Брутна печалба',
+    gridPower: 'Ток от мрежата', gross: 'Брутна печалба',
     costs: 'Други разходи', payment: 'Вноска', left: 'Остава', chartLabel: function (p) { return p; },
     chartFig: function (h) { return 'Натрупан паричен поток за първите ' + h + ' месеца: вложеното в началото, после остатъкът всеки месец.'; },
     chartAria: function (s) { return 'Натрупан паричен поток. ' + s; },
@@ -30,7 +30,6 @@
     summaryHead: 'Разчет от калкулатора на печалбата:', product: 'Продукт', mode: 'Режим', load: 'Натовареност',
     modeGen: 'мобилен (ток от генератора)', modeGrid: 'стационарен (ток от мрежата)', energy: 'Енергия',
     energyGrid: 'ток от мрежата ', energyDiesel: 'дизел ', saleLine: 'Продажна цена на DC тока',
-    serviceLine: function (v) { return 'Обслужване на клиенти: ' + v + ' EUR/ден при 100% натовареност (прогноза)'; },
     stationPrice: 'Цена на станцията', byOffer: 'по оферта', financing: 'Финансиране', own: 'собствени средства',
     lease: function (d, r, t) { return 'лизинг, самоучастие ' + d + '%, лихва ' + r + '% годишно, ' + t + ' месеца'; },
     perMonth: ' на месец', grossLine: 'Брутна печалба', paymentLine: 'Месечна вноска', leftLine: 'Остава на месец',
@@ -41,7 +40,7 @@
     enterTerms: 'enter the terms', never: 'does not pay back on these terms', firstMonth: 'from the first month',
     cover: function (v) { return 'covered ' + v + ' times'; }, hours: function (h, kwh) { return 'About ' + h + ' ' + (h === '1' ? 'hour' : 'hours') + ' of charging a day at 120 kW (' + kwh + ' kWh).'; },
     paid: 'paid back after about ', kwhCharged: 'Energy charged', revenue: 'Charging revenue', diesel: 'Diesel',
-    gridPower: 'Grid power', service: 'Customer service', forecast: 'forecast', gross: 'Gross profit',
+    gridPower: 'Grid power', gross: 'Gross profit',
     costs: 'Other costs', payment: 'Payment', left: 'Left', chartLabel: function (p) { return p; },
     chartFig: function (h) { return 'Cumulative cash flow over the first ' + h + ' months: the money put in at the start, then what is left each month.'; },
     chartAria: function (s) { return 'Cumulative cash flow. ' + s; },
@@ -49,7 +48,6 @@
     summaryHead: 'Calculation from the profit calculator:', product: 'Product', mode: 'Mode', load: 'Load',
     modeGen: 'mobile (power from the generator)', modeGrid: 'stationary (power from the grid)', energy: 'Energy',
     energyGrid: 'grid power ', energyDiesel: 'diesel ', saleLine: 'Selling price of DC power',
-    serviceLine: function (v) { return 'Customer service: ' + v + ' EUR a day at 100% load (forecast)'; },
     stationPrice: 'Price of the station', byOffer: 'by offer', financing: 'Financing', own: 'own funds',
     lease: function (d, r, t) { return 'lease, ' + d + '% down, interest ' + r + '% a year, ' + t + ' months'; },
     perMonth: ' a month', grossLine: 'Gross profit', paymentLine: 'Monthly payment', leftLine: 'Left each month',
@@ -97,14 +95,14 @@
   });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 
-  // ?product=mobile|box, ?load=10…100 and ?fin=own|lease from the links on the product pages (an old ?fin=split keeps own funds)
+  // ?load=10…100 and ?fin=own|lease from the links on the ECOES MultiCharger page and Financing
+  // (an old ?product= is ignored, an old ?fin=split keeps own funds)
   var params = new URLSearchParams(window.location.search);
   function pick(name, v) { var el = form.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (el) el.checked = true; }
-  if (params.get('product')) pick('product', params.get('product'));
   if (params.get('load')) pick('load', params.get('load'));
   if (params.get('fin')) pick('fin', params.get('fin'));
 
-  // the region prices of the diesel (the product pages' averages)
+  // the region prices of the diesel (the ECOES MultiCharger page's averages)
   var presets = form.querySelectorAll('[data-diesel]');
   function markPreset() {
     var d = value('diesel');
@@ -135,36 +133,25 @@
   }
   function words(key, text) { if (out[key]) { out[key].classList.add('is-text'); show(key, text); } }
   function when() {
-    var product = choice('product'), mode = choice('mode'), fin = choice('fin');
+    var mode = choice('mode'), fin = choice('fin');
     Array.prototype.forEach.call(root.querySelectorAll('[data-when]'), function (el) {
       var ok = el.getAttribute('data-when').split(' ').every(function (w) {
-        return w === product || w === mode || w === fin || (w === 'financed' && fin !== 'own') ||
-          (w === 'mobile-generator' && product === 'mobile' && mode === 'generator') ||
-          (w === 'mobile-grid' && product === 'mobile' && mode === 'grid') ||
-          (w === 'mobile-noprice' && product === 'mobile' && value('price') == null);
+        return w === mode || w === fin || (w === 'financed' && fin !== 'own');
       });
       el.hidden = !ok;
     });
   }
 
-  var lastProduct = null, lastMode = null, state = null, typed = {};
+  var lastMode = null, state = null;
+  setField('price', PRICE);
   function update() {
-    var product = choice('product'), mode = choice('mode'), fin = choice('fin');
-    if (product !== lastProduct) {
-      // a price typed for one product stays with that product
-      var pf = field('price');
-      if (lastProduct && pf.hasAttribute('data-touched')) typed[lastProduct] = pf.value;
-      if (typed[product] != null) { pf.value = typed[product]; pf.setAttribute('data-touched', ''); }
-      else { pf.removeAttribute('data-touched'); setField('price', PRICE[product]); }
-      lastProduct = product;
-    }
+    var mode = choice('mode'), fin = choice('fin');
     if (mode !== lastMode) { setField('sale', SALE[mode], 2); lastMode = mode; }
     var load = parseFloat(choice('load')) / 100;
     var diesel = value('diesel') || 0, use = value('use') || 0, grid = value('grid') || 0, sale = value('sale') || 0;
     var unitCost = mode === 'grid' ? grid : use * diesel;
     var kwhDay = KW * HOURS * load;
-    var serviceDay = product === 'mobile' && mode === 'generator' ? (value('service') || 0) * load : 0;
-    var grossDay = kwhDay * (sale - unitCost) + serviceDay;
+    var grossDay = kwhDay * (sale - unitCost);
     var grossMonth = grossDay * DAYS;
     var costs = value('costs') || 0;
     var op = grossMonth - costs;
@@ -224,7 +211,6 @@
       mode === 'grid' ? [T.gridPower, fmt(grid, 2) + ' EUR/kWh', eur(-kwhMonth * unitCost), '']
         : [T.diesel, fmt(use, 2) + ' L/kWh × ' + fmt(diesel, 2) + ' EUR/L', eur(-kwhMonth * unitCost), '']
     ];
-    if (product === 'mobile' && mode === 'generator') rows.push([T.service, T.forecast, eur(serviceDay * DAYS), '']);
     rows.push([T.gross, '', eur(grossMonth), 'is-sub']);
     if (costs) rows.push([T.costs, '', eur(-costs), '']);
     if (ready && payment) rows.push([T.payment, '', eur(-payment), '']);
@@ -246,7 +232,7 @@
     draw();
     show('chartcap', T.chartFig(horizon));
     peek(grossMonth, ready ? payback : null);
-    send({ product: product, mode: mode, load: load, diesel: diesel, use: use, grid: grid, sale: sale, costs: costs, price: price,
+    send({ mode: mode, load: load, diesel: diesel, use: use, grid: grid, sale: sale, costs: costs, price: price,
       fin: fin, n: n, grossMonth: grossMonth, payment: ready ? payment : null, left: op - (ready ? payment : 0), payback: out.payback ? out.payback.textContent : '' });
   }
 
@@ -338,12 +324,11 @@
   function send(s) {
     if (!sendLink) return;
     var lines = [T.summaryHead,
-      T.product + ': ECOES MultiCharger ' + (s.product === 'box' ? 'Box' : 'Mobile'),
+      T.product + ': ECOES MultiCharger',
       T.mode + ': ' + (s.mode === 'grid' ? T.modeGrid : T.modeGen),
       T.load + ': ' + Math.round(s.load * 100) + '%',
       T.energy + ': ' + (s.mode === 'grid' ? T.energyGrid + fmt(s.grid, 2) + ' EUR/kWh' : T.energyDiesel + fmt(s.diesel, 2) + ' EUR/L × ' + fmt(s.use, 2) + ' L/kWh'),
       T.saleLine + ': ' + fmt(s.sale, 2) + ' EUR/kWh'];
-    if (s.product === 'mobile' && s.mode === 'generator') lines.push(T.serviceLine(fmt(value('service') || 0)));
     lines.push(T.costs + ': ' + eur(s.costs) + T.perMonth,
       T.stationPrice + ': ' + (s.price ? eur(s.price) : T.byOffer),
       T.financing + ': ' + (s.fin === 'own' ? T.own :
