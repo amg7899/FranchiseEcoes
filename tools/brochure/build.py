@@ -216,10 +216,6 @@ def texts(lang):
     t['lead'] = txt(fin.select_one('.closing .lead')); t['statement'] = txt(fin.select_one('.closing .statement'))
     fr = txt(load(p + 'franchise/index.html').find('main'))
     m = re.search(r'(Всички плащания|All payments)[^.]*\.', fr); t['pay'] = m.group(0) if m else ''
-    lis = [txt(li) for li in home.select('.notices li')]
-    sales = next(x for x in lis if x.startswith(('Продажбите на', 'Sales of the')))
-    orders = next(x for x in lis if x.startswith(('Поръчките за доставка', 'Orders for delivery')))
-    t['ann'] = [sales, orders]
     t['offer'] = 'Вземете оферта' if lang == 'bg' else 'Get an offer'   # the site's button; the QR opens the contact form
     foot = load(p + 'contact-us/index.html').select_one('footer')
     t['foot'] = txt(foot)
@@ -341,6 +337,7 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
 .cta .ann p {{ font-size: 9.3pt; line-height: 1.36; text-wrap: pretty; }}
 .cta .ann p + p {{ margin-top: 1.4mm; font-weight: 700; color: var(--pine); }}
 .cta .contacts {{ margin-top: 2.2mm; display: flex; flex-wrap: wrap; gap: 1mm 6mm; font-size: 9.3pt; }}
+.cta .contacts:first-child {{ margin-top: 0; }}
 .cta .contacts span b {{ font-weight: 600; color: var(--ink); }}
 .qr {{ text-align: center; }}
 .qr svg {{ width: 20mm; height: 20mm; display: block; margin: 0 auto 1.5mm; }}
@@ -435,7 +432,7 @@ h1 {{ font-family: "Unbounded"; font-weight: 500; font-size: 20pt; line-height: 
   <div class="finance"><h2>{esc(t['fin_title'])}</h2><ul>{''.join(f'<li>{esc(x)}</li>' for x in t['fin'])}</ul></div>
   <div class="closing"><p class="lead">{esc(t['lead'])}</p><p class="statement">{esc(t['statement'])}</p></div>
   <div class="cta">
-    <div class="ann"><p>{esc(t['ann'][0])}</p><p>{esc(t['ann'][1])}</p>
+    <div class="ann">   <!-- the site's two announcements stood here until 2026-12-21 (client: "we don't need these announcements") -->
       <div class="contacts"><span><b>sales@ecoes.eu</b></span><span><b>ecoes@ecoes.eu</b></span>
         <span>{cities[0]}: {phones[0][0]} <b>{phones[0][1]}</b></span><span>{cities[1]}: {phones[1][0]} <b>{phones[1][1]}</b></span></div></div>
     <div class="qr">{qr_svg}<p>{esc(t['offer'])}<small>franchise.ecoes.eu</small></p></div>
