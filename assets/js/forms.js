@@ -166,7 +166,12 @@
         var value = el.value.trim();
         if (!value) return;
         var label = el.type === 'radio' ? el.closest('fieldset').querySelector('legend') : form.querySelector('label[for="' + el.id + '"]');
-        var name = label ? label.textContent.replace(/\*/g, '').replace(/^\s*\d+\s*/, '').trim() : el.name;
+        var name = el.name;
+        if (label) {   // the label's words only: without the number, the * and "(optional)"
+          label = label.cloneNode(true);
+          Array.prototype.forEach.call(label.querySelectorAll('.field-no, .req, .opt'), function (x) { x.parentNode.removeChild(x); });
+          name = label.textContent.replace(/\s+/g, ' ').trim();
+        }
         lines.push(name + ': ' + value);
       });
       var cc = form.querySelector('input[name="_cc"]');

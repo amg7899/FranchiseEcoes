@@ -691,7 +691,11 @@ img[src$="wire-multicharger.svg"] { --glow: url(../img/v2/wire-multicharger-glow
 }
 .group-fields { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 760px) {
-  .group-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .group-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  /* side by side, the boxes start on one line also when a label wraps (e.g. "(optional)"):
+     label, box and error in the group's rows (subgrid), each label sitting on its box */
+  .group-fields .field { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  .group-fields .field > label { align-self: end; }
 }
 .group-fields .field > label { font-size: 16.5px; font-weight: 500; color: var(--text-mute); margin-bottom: 6px; }
 input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
@@ -731,6 +735,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--ice); outli
 .field-hint { margin: 8px 0 0; font-size: 16.5px; line-height: 1.45; color: var(--text-mute); }   /* e.g. the presentation */
 .field-hint[hidden] { display: none; }
 .req { color: var(--signal); }
+.opt { font-weight: 400; color: var(--text-mute); white-space: nowrap; }   /* "(optional)" / "(по избор)" beside the label (client, 2026-12-21) */
 .form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .form-grid + .form-actions { margin-top: 32px; }   /* contact and dealer forms: the button no longer touches the consent line */
 .form-status { margin: 20px 0 0; padding: 14px 18px; border-radius: 14px; background: rgba(127, 214, 164, .12); box-shadow: inset 0 0 0 1px rgba(127, 214, 164, .35); color: var(--text-hi); font-weight: 550; }
